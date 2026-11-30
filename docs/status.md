@@ -50,6 +50,12 @@ The reviewer works on `/admin/review`, behind Cloudflare Access.
 | Planner plants | `PLANNER_PLANTS = "drafts"` in `apps/api/wrangler.toml` |
 | Email sender | `EMAIL_FROM = "Nativo <plans@grownativo.com>"` in `apps/api/wrangler.toml` |
 
+**Higgsfield** (image and video generation): 9 companion skills live in
+`.agents/skills/`, linked from `.claude/skills/` and pinned in `skills-lock.json`.
+Not usable yet. The CLI sign-in needs a browser on the same machine, so it
+fails in cloud sessions. To use it here, finish the Higgsfield connector at
+claude.ai (Settings, Connectors) and start a new session.
+
 **Secrets** (set in the Cloudflare dashboard, never in the repo):
 
 | Secret | Worker | State |
