@@ -1,6 +1,6 @@
 # Where Nativo stands
 
-Status: 15 November 2026. **Start here** in a new session. Update this page
+Status: 5 December 2026. **Start here** in a new session. Update this page
 at the end of each piece of work.
 
 ## What is live
@@ -97,6 +97,13 @@ square footage ([scope.md](scope.md)).
 
 **Researched, not started:** moving the API to Bun and SQLite (or Cloudflare
 D1). Findings in [bun-sqlite-research.md](bun-sqlite-research.md).
+
+**Plant list research, first pass (5 December 2026):** about 53 candidate
+natives beyond the 33, all unverified. Page fetches were blocked by the cloud
+environment's network, so it rests on search snippets only. Report in
+[reports/Wasatch Front native landscape plants.md](../reports/Wasatch%20Front%20native%20landscape%20plants.md),
+notes in `research_notes/`. To finish it, allow the plant list sites named in
+the report on the NativePlants environment, then rerun.
 
 ## Working in this repo
 
