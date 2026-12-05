@@ -98,12 +98,16 @@ square footage ([scope.md](scope.md)).
 **Researched, not started:** moving the API to Bun and SQLite (or Cloudflare
 D1). Findings in [bun-sqlite-research.md](bun-sqlite-research.md).
 
-**Plant list research, first pass (5 December 2026):** about 53 candidate
-natives beyond the 33, all unverified. Page fetches were blocked by the cloud
-environment's network, so it rests on search snippets only. Report in
-[reports/Wasatch Front native landscape plants.md](../reports/Wasatch%20Front%20native%20landscape%20plants.md),
-notes in `research_notes/`. To finish it, allow the plant list sites named in
-the report on the NativePlants environment, then rerun.
+**Plant list research (5 December 2026):** a second pass read Conservation
+Garden Park's plant database, USU Extension's lists, Plant Select and county
+records. It recommends 31 natives to add (33 to about 64), with 28 more on a
+bench (about 92), sorted into ready for review, needs a check, and rejected.
+It also lists problems with plants already on the sheet. Report in
+[reports/Wasatch Front native plants verified.md](../reports/Wasatch%20Front%20native%20plants%20verified.md);
+notes in `research_notes/`. Nothing added to the plant sheet yet: Rachel
+reviews first. Red Butte sale lists, Reddit, Localscapes and the Utah Native
+Plant Society could not be read. Pages are read with a curl helper, because
+the cloud environment's web page tool ignores its allowed sites.
 
 ## Working in this repo
 
