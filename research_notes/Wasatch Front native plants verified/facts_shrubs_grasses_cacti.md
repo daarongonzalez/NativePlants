@@ -1,88 +1,111 @@
 # Plant facts for shrub, tree, grass and cactus/succulent candidates (Wasatch Front native plant sheet)
 
-**Access limits, read first.** Every page fetch failed (DNS did not resolve) for conservationgardenpark.jvwcd.gov, plants.usda.gov, extension.usu.edu, swbiodiversity.org, plantselect.org and www.graniteseed.com. Only WebSearch worked, and it returns short AI summaries of pages, not the pages. Everything below comes from those summaries and is marked "search summary". No county-level record (USDA PLANTS or SEINet) was obtained for any species. No value is filled from memory. To finish this job, those six hosts (plus redbuttegarden.org and unps.org, untested) must be allowed in the session network settings.
+**Method and access.** This pass read pages directly (the first pass could not). Sources used: Conservation Garden Park (JVWCD) plant pages, abbreviated JVWCD; USU Native Plant Species Finder (county lists per plant), abbreviated USU-Finder; USU Range Plants; Red Butte Garden species pages; SEINet public occurrence API (swbiodiversity.org/seinet/api/v2/occurrence, filtered by scientificName, Utah, county; counts pulled 2026-12-05). Not reachable: plants.usda.gov, unps.org. Plant Select not fetched in this pass (earlier snippet kept below). JVWCD pages give no pH, drainage class or toxicity field; those are blank unless stated. Sheet units reminder: cm, zones like 4b, water low/very low, bloom as months. Values below are left in the source's own units; convert at entry (1 ft = 30.5 cm). Nothing was filled from memory.
 
-Sheet format reminder (from wasatch-plants.csv header): heights and widths are in cm, zones like 4b, water_use low/very low/medium, bloom as month numbers, native_status values seen are `native` and `regionally_native`. The only rows already on the sheet for this scope are the 33 existing species, which were not researched.
+**SEINet caveat (important).** The portal reached is the AZ/NM node. Its Utah coverage is partial: counts are specimen records, not range maps; 0 does not prove absence (e.g. Ephedra viridis shows 0 for Salt Lake, and Yucca harrimaniae 0 everywhere in Utah, yet both are Utah natives per USU and JVWCD). Some records are not wild: the only Davis County Chamaebatiaria record is "private residence" in North Salt Lake (USU:24832157, https://swbiodiversity.org/seinet/api/v2/occurrence?country=USA&stateProvince=Utah&county=Davis&scientificName=Chamaebatiaria%20millefolium); the only Weber County Muhlenbergia montana record (1965) has locality "eastern Utah near Colorado border (Paradox)", so the county field is wrong. Name searches match the exact string only; synonyms were searched separately where known.
 
-## Which species are native to Utah and recorded in Salt Lake, Utah, Davis or Weber counties?
-
-### Takeaway
-Not answered. No county map or herbarium record could be opened. Utah-native status alone is supported for a few species by search summaries of Conservation Garden Park (JVWCD) and Red Butte pages.
-
-### Cited Findings
-- Opuntia polyacantha (plains pricklypear) is listed as a Utah native at Conservation Garden Park (West Jordan, Salt Lake County) — [JVWCD page](https://conservationgardenpark.jvwcd.gov/plants/1102/plains-pricklypear) (search summary)
-- Opuntia polyacantha var. erinacea (grizzlybear pricklypear) is also listed as a Utah native — [JVWCD page](https://conservationgardenpark.jvwcd.gov/plants/292/grizzlybear-pricklypear) (search summary). Note the sheet-relevant name: this page is filed under Opuntia erinacea in the first-pass report; the summary calls it var. erinacea of O. polyacantha. Accepted name not confirmed.
-- Yucca harrimaniae (Harriman yucca) is flagged native to Utah and deer resistant by Red Butte Garden — [Red Butte](https://redbuttegarden.org/plants/species/744/) (search summary)
-- Chamaebatiaria millefolium (fernbush) native origins listed as AZ, CA, ID, NV, OR, UT by Plant Select — [Plant Select](https://plantselect.org/plant/chamaebatiaria-millefolium/) (search summary)
-- Idaho fescue (Festuca idahoensis), Sandberg bluegrass (Poa secunda), bottlebrush squirreltail (Elymus elymoides) and needle-and-thread (Hesperostipa comata) all appear in USU's Range Plants of Utah and a Utah range guide, so all four occur in Utah — [USU Range Plants](https://extension.usu.edu/rangeplants/), [USU Range Judging in Utah](https://extension.usu.edu/rangelands/files/Range_judging_in_Utah.pdf) (search summary)
-- Hesperostipa comata occurs at about 3,500 to 10,065 ft elevation across much of Utah, tolerates alkaline soils — [USU Native Plant Species Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=46) (search summary)
-- Pink muhly (Muhlenbergia capillaris) is marked "Utah Native: No" — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1342/pink-muhlygrass) (from the first-pass report, not rechecked)
-
-### Inferences
-- Because JVWCD's garden is in Salt Lake County and tags plants "Utah native", its tag is weak evidence of Utah (not county) nativity. It does not prove a Wasatch Front record.
-
-### Gaps
-- County records (SL, Utah, Davis, Weber) for every species: USDA PLANTS and SEINet unreachable. Status "native (Wasatch Front)" cannot be assigned to any species yet.
-- Koeleria macrantha, Bouteloua curtipendula, Sedum lanceolatum, trees, and all other first-pass shrubs: no Utah-native source found in this pass.
-- Yucca baileyi and Yucca baccata: first-pass report calls them southern Utah; not confirmed.
-
-## Size, sun, water, zones, bloom, pH, drainage for each species
+## 1. Native status: recorded in Salt Lake, Utah, Davis or Weber counties?
 
 ### Takeaway
-Usable numbers were found for only seven taxa. Conflicts between sources are shown rather than resolved. Nothing on pH, drainage, bloom months or pollinator value was found for any species.
+Status "native (Wasatch Front)" is supported for most small grasses, Cercocarpus ledifolius, both junipers, Physocarpus malvaceus, Holodiscus dumosus, Opuntia polyacantha, Sedum lanceolatum and Echinocereus triglochidiatus (Utah Co.). Utah native only elsewhere: Chamaebatiaria, Bouteloua curtipendula, Ephedra viridis (Utah Co. only on USU-Finder), Yucca harrimaniae, Y. baileyi, Y. baccata, Muhlenbergia species. Not Utah native per JVWCD: Y. glauca, Opuntia imbricata.
 
 ### Cited Findings
-**Opuntia polyacantha (plains pricklypear)**
-- 6-12 in tall and wide, irrigation "Very Low (water to establish)", zones 4 to 10, do not overwater — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1102/plains-pricklypear) (search summary)
-- Conflict: USDA plant guide says mainly 1-2 ft tall, spreads into wide colonies by layering and fallen segments — [USDA plant guide](https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_oppo.pdf) (search summary). First-pass report said about 2 ft by 4 ft (Weber Basin), unverified.
-- Var. erinacea: 4-12 in tall by 3 ft wide — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/292/grizzlybear-pricklypear) (search summary)
-
-**Yucca harrimaniae (Harriman yucca)**
-- JVWCD: 2-3 ft tall and wide, zones 4 to 8 — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/462/harriman-yucca)
-- Red Butte: 2 ft by 2 ft, zones 5, 6, 7, deer resistant — [Red Butte](https://redbuttegarden.org/plants/species/744/) (both search summaries; sizes differ)
-
-**Echinocereus triglochidiatus (claret cup)**
-- JVWCD: 12 in tall by 6 in wide, zones 5 to 10 — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1012/claret-cup-cactus)
-- Red Butte: 6 in tall by 12 in wide, zones 4 to 9 — [Red Butte](https://redbuttegarden.org/plants/species/542/) (search summaries; the two disagree on orientation and zones)
-
-**Chamaebatiaria millefolium (fernbush)**
-- Plant Select: 5-6 ft tall and wide, water "dry to xeric", zones 4 to 8 — [Plant Select](https://plantselect.org/plant/chamaebatiaria-millefolium/)
-- JVWCD: 4-6 ft tall and wide, irrigation very low, zones 4 to 10 — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/228/fernbush)
-- USU shrub guide: 4 x 4 ft, hardiness zone 4, water zone 1 (about 1 in supplemental water per month once established) — [USU](https://extension.usu.edu/yardandgarden/research/shrub-selection-for-utah-landscapes); another USU guide says 8 x 8 ft — [USU](https://extension.usu.edu/forestry/files/publications/other-publications/selection-and-culture-landscape-plants-utah.pdf) (all search summaries)
-
-**Koeleria macrantha (prairie junegrass)** (non-Utah sources only)
-- 1-2 ft tall and spread, low water, full sun, zones 3 to 8 or 3 to 9; one source says it will not grow in clay — [Wild Ones Front Range](https://frontrange.wildones.org/wp-content/images/sites/105/2025/06/Koeleria-macrantha-full-page-Reduced-File-Size.pdf), [Gardenia](https://www.gardenia.net/plant/koeleria-macrantha), [Plantlust](https://plantlust.com/plants/11875/koeleria-macrantha/), [U of Minnesota](https://open.lib.umn.edu/nativegrasses/chapter/3-11-junegrass-koeleria-macrantha/) (search summary). JVWCD has an entry ([Turtleturf Prairie Junegrass](https://conservationgardenpark.jvwcd.gov/plants/662/turtleturf-prairie-junegrass)) but its contents were not seen.
-
-**Other grasses and the first-pass list.** First-pass figures (Sporobolus airoides 3-4 ft by 2 ft; Opuntia 2 ft by 4 ft) come from the first-pass report and were not rechecked.
+Counts are SEINet records as Salt Lake / Utah / Davis / Weber; USU-Finder = counties listed (SL, UT, DV, WB = Saltlake, Utah, Davis, Weber).
+- Koeleria macrantha: SEINet 9/2/1/2; USU-Finder lists all four counties, Native — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=40); [USU Range Plants](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/junegrass) "Origin: Native". JVWCD lists only cultivar 'BarKoel' (turtleturf) marked "Utah Native: No" — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/662/turtleturf-prairie-junegrass) (a cultivar flag, not the species). Native (Wasatch Front).
+- Festuca idahoensis: SEINet 1/0/0/0 (the single SL record has no locality/date); USU-Finder lists all four — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=27). No JVWCD entry. Native (Wasatch Front).
+- Poa secunda: SEINet 52/16/9/6 (+5 SL as P. sandbergii); USU-Finder all four — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=10); [USU Range Plants](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/sandberg-bluegrass). No JVWCD entry. Native (Wasatch Front).
+- Elymus elymoides: SEINet 21/2/1/5 (+Sitanion hystrix 1/0/0/2); USU-Finder all four — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=77); [USU Range Plants](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/bottlebrush-squirreltail). No JVWCD entry. Native (Wasatch Front).
+- Hesperostipa comata: SEINet 2/5/1/0 (+Stipa comata 11/3/4/1); USU-Finder lists Davis, Saltlake, Utah but not Weber — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=46); [USU Range Plants](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/needle-and-thread) "native of Utah, 4000-7500 ft". No JVWCD entry. Native (Wasatch Front).
+- Bouteloua curtipendula: SEINet 0/0/0/0; USU-Finder counties are only Beaver, Duchesne, Emery, Garfield, Grand, Kane, San Juan, Washington, Wayne — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=37). JVWCD says "Utah Native: Yes" but its description says "Native to Missouri prairies" — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/516/sideoats-grama). Utah native elsewhere (south and east Utah); sources disagree on framing.
+- Sporobolus airoides: SEINet 22/5/6/8; USU: native, 4200-6200 ft lowlands — [USU Range Plants](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/alkali-sacaton); JVWCD "Utah Native: Yes" — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/379/alkali-sacaton). Native (Wasatch Front).
+- Sporobolus cryptandrus: SEINet 20/12/1/6; USU-Finder SL, UT, DV, WB — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=24). No JVWCD entry. Native (Wasatch Front).
+- Pascopyrum smithii: SEINet 16/8/3/5; USU-Finder SL, UT, DV, WB — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=88). No JVWCD entry. Native (Wasatch Front); rhizomatous spreader.
+- Muhlenbergia montana: SEINet 0/0/0/1 but that record is a mislabeled eastern-Utah specimen (see caveat). Not on USU-Finder (only M. asperifolia and M. wrightii listed; M. wrightii: Duchesne, Emery, Garfield, Kane, Millard, Piute, San Juan, Sevier, Uintah) — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=158). M. porteri: SEINet 0 everywhere, not on USU-Finder. Utah native status for the Wasatch Front: not found. Pink muhly (M. capillaris): JVWCD "Utah Native: No" (first-pass report, [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1342/pink-muhlygrass)).
+- Opuntia polyacantha: SEINet 18/4/0/2 (Weber specimens near Ogden 1930 and Weber State 1972; Utah Co. Provo area); JVWCD "Utah Native: Yes" — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1102/plains-pricklypear). Native (Wasatch Front). Var. erinacea (grizzlybear): JVWCD Utah native Yes, filed as O. polyacantha var. erinacea — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/292/grizzlybear-pricklypear); SEINet "Opuntia erinacea" 0 everywhere (name not searched as var.). Wasatch Front record: not found.
+- Opuntia basilaris: JVWCD Utah native Yes — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1055/beavertail-cactus); SEINet 0 in all four. Utah native elsewhere (JVWCD does not give region; not found). Opuntia imbricata (tree cholla): JVWCD "Utah Native: No" — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1105/tree-cholla). Reject for native sheet.
+- Echinocereus triglochidiatus: SEINet 0/4/0/0 (Camp Williams, Traverse Range, Utah Co., 1993-97); JVWCD Utah native Yes, "native throughout the southwestern US" — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1012/claret-cup-cactus). Native (Wasatch Front, Utah Co. only on this evidence).
+- Yucca harrimaniae: SEINet 0 in Utah (all counties searched 0 in the four); JVWCD Utah native Yes — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/462/harrimans-yucca); Red Butte "Harriman's Yucca" — [Red Butte](https://redbuttegarden.org/plants/species/744/). Wasatch Front record: not found; region of Utah native range: not found. Treat as Utah native elsewhere.
+- Yucca baileyi: JVWCD Utah native Yes, "may not be entirely winter hardy in Utah", zones 6-10 — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/758/navajo-yucca); SEINet 0. Y. baccata: JVWCD Utah native Yes, zones 5-12 — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/252/banana-yucca); SEINet 0. Both Utah native elsewhere (region not found; first-pass report says southern Utah, unconfirmed).
+- Yucca glauca (soapweed): JVWCD "Utah Native: No", tagged Park Strip Plant — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/3128/soapweed-yucca); SEINet 0. Not confirmed Utah native; sheet should not list as native without another source.
+- Sedum lanceolatum: SEINet 7/4/2/2 (+1 Utah Co. as Amerosedum lanceolatum), e.g. Bountiful Peak, Davis Co., 2020 — [SEINet record 25333519](https://swbiodiversity.org/seinet/api/v2/occurrence?country=USA&stateProvince=Utah&county=Davis&scientificName=Sedum%20lanceolatum). Native (Wasatch Front) on specimen evidence; no JVWCD or USU-Finder entry found.
+- Chamaebatiaria millefolium: USU-Finder counties Beaver, Box Elder, Garfield, Iron, Juab, Kane, Millard, Piute, Tooele, Washington, Wayne (none of the four) — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=129); SEINet 0/0/1 (cultivated)/0; JVWCD Utah native Yes — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/228/fernbush). Plant Select earlier snippet: native AZ, CA, ID, NV, OR, UT — [Plant Select](https://plantselect.org/plant/chamaebatiaria-millefolium/). Utah native elsewhere (west and south Utah).
+- Ephedra viridis: USU-Finder lists Utah County, not SL/DV/WB — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=25); SEINet 0/8/0/1 (Weber record has no locality/date); JVWCD Utah native Yes — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/333/mormon-tea). Native (Wasatch Front, Utah Co. firm; SL/DV/WB not confirmed).
+- Philadelphus microphyllus: JVWCD Utah native Yes, "native to the southwestern US" — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/675/littleleaf-mock-orange); SEINet 0 in all four; not on USU-Finder. Utah native elsewhere (region not found).
+- Artemisia frigida: USU-Finder lists Utah County, not SL/DV/WB — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=151); SEINet 0/4/0/2 (Weber: 2023 West Haven trail records). No JVWCD entry.
+- Physocarpus malvaceus: SEINet 56/32/10/24; USU-Finder SL, UT, DV, WB — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=133); JVWCD Utah native Yes — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/2950/mallow-ninebark). Native (Wasatch Front). (P. monogynus cultivar 'Grey Rock' JVWCD "Utah Native: No" — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/3330/grey-rock-mountain-ninebark).)
+- Holodiscus dumosus: SEINet 19/12/3/3; no JVWCD or USU-Finder entry (JVWCD lists H. discolor, ocean spray, a different species). USU 1996 guide lists "Holodiscus dumosus—Rockspray Spiraea" as native deciduous shrub — [USU guide](https://extension.usu.edu/forestry/files/publications/other-publications/selection-and-culture-landscape-plants-utah.pdf). Native (Wasatch Front).
+- Cercocarpus ledifolius: SEINet 43/18/3/21; USU-Finder SL, UT, DV, WB — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=42); JVWCD Yes — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/124/curl-leaf-mountain-mahogany). Native (Wasatch Front). C. intricatus (littleleaf): SEINet 1 SL record from 1880 ("Mts above Silver Lake") plus 10 Utah Co.; USU-Finder Utah Co. but not SL/DV/WB — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=128); JVWCD Yes — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/571/littleleaf-mountain-mahogany). C. montanus is already on the sheet.
+- Juniperus scopulorum: SEINet 24/39/0/24; USU-Finder SL, UT, DV, WB — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=107); JVWCD Yes — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/189/rocky-mountain-juniper). Juniperus osteosperma: SEINet 18/15/5/5 (Davis incl. Antelope Island); USU-Finder all four — [USU-Finder](https://extension.usu.edu/ecorestore/assessment-tool?plant=106); JVWCD Yes — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/538/utah-juniper). Both native (Wasatch Front).
 
 ### Inferences
-- Fernbush at 4-6 ft is too big for a small yard or park strip.
-- Pricklypear and Harriman yucca are spined and likely unsuited to park strips; the first-pass report noted this too.
-- Claret cup is small, but the width/height conflict means the sheet value should wait for a proper check.
-- Junegrass "will not grow in clay" (one non-Utah source) is a warning for alkaline clay yards, unverified.
+- SEINet absence plus USU-Finder absence together (Chamaebatiaria, Bouteloua curtipendula, Philadelphus microphyllus, Yucca spp.) is reasonable grounds for "Utah native elsewhere", but the SEINet node used is incomplete, so a Utah-specific herbarium check (Intermountain Regional Herbarium, unreachable here) would confirm.
+- JVWCD's "Utah Native" tag is statewide, not county-level; it flagged sideoats grama and Philadelphus microphyllus native although their Wasatch Front presence is not supported.
 
 ### Gaps
-- No source seen for pH, drainage class, bloom months, pollinator value or toxicity for any species. Left blank.
-- Sedum lanceolatum: size and zones not found (search summary says none returned). Utah-native status also not found.
-- Not searched at all for lack of budget and access: Bouteloua curtipendula, Festuca idahoensis size/zones, Poa secunda size/zones, Elymus elymoides size/zones, Hesperostipa comata size/zones, Sporobolus cryptandrus, Pascopyrum smithii, Muhlenbergia species, Ephedra viridis, Philadelphus microphyllus, Artemisia frigida, Physocarpus malvaceus, Holodiscus dumosus, Cercocarpus ledifolius, Juniperus scopulorum, Opuntia erinacea accepted name, Yucca baileyi, Yucca baccata. Their sheet fields are all "not found".
+- County status for Yucca harrimaniae, Opuntia polyacantha var. erinacea, Philadelphus microphyllus, Holodiscus dumosus beyond SEINet counts: no Utah range map reachable (plants.usda.gov, unps.org blocked).
+- Muhlenbergia montana Wasatch Front status, Sedum lanceolatum on USU-Finder/JVWCD: not found.
 
-## Suitability for Wasatch Front yards, and which to reject
+## 2. Size, sun, water, zones, bloom, pH, drainage, spines/toxicity
 
 ### Takeaway
-Only provisional flags are possible. No candidate can be confidently accepted or rejected on evidence gathered here.
+JVWCD gives size, sun, irrigation, zones, bloom period, deer tolerance and pollinator flag for 22 pages; USU-Finder and Range Plants add bloom months, soil and alkalinity for most grasses. pH numbers and drainage classes were not given by any source; "Alkaline" soil acceptance is the closest. Small grasses missing from JVWCD have heights only from USU.
 
 ### Cited Findings
-- Fernbush is too big for small yards at 4-6+ ft (sources above); reject for small yards or park strips, keep as a large-yard shrub.
-- Pink muhly: not Utah native — reject (first-pass, [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1342/pink-muhlygrass)).
-- Utah Water Savers rebate bans grass on park strips, slopes and areas under 8 ft wide — [flyer](https://conservewater.utah.gov/wp-content/uploads/2023/05/UWS-Grass-Replacement-042823.pdf) (from first-pass report, not rechecked); this may affect whether bunchgrasses count for the rebate.
-- Alkali sacaton 3-4 ft tall, too big for park strips — first-pass report, [USU](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/alkali-sacaton) (not rechecked).
+Format: height x width; sun; water; zones; bloom; extras. JVWCD means that species' JVWCD page (URLs in section 1). Under 24 in is judged from the stated mature height.
+Grasses
+- Koeleria macrantha: USU Range Plants 18-26 in tall, bunches 2-6 in across, flowers June-July — [USU](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/junegrass); USU-Finder max 1.5 ft, bloom April-June (conflict on bloom); soils: No information found. JVWCD cultivar 'BarKoel' 4-18 in x 4-8 in, zones 4-10, full sun to shade, water "Moderate", deer tolerant, pollinator No. Species zones/water: not found in Utah source (first-pass non-Utah figures: zones 3-8/9, low water, one source says no clay; unverified for Utah).
+- Festuca idahoensis: USU-Finder max 2 ft, bloom May-July, soil clay/loam/silt/sand/gravel, acidic or alkaline. Zones, water, sun, width: not found.
+- Poa secunda: USU Range Plants "commonly not over 12 inches tall", tufts, early-spring growth, drought tolerant, 4500-9000 ft, medium-texture soils, can stay green in summer with moisture — [USU](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/sandberg-bluegrass); USU-Finder max 2 ft, bloom May-June, clay to gravel, acidic/alkaline. Zones, sun: not found. Goes dormant after late spring (USU says it dries up and gives little ground protection after springtime).
+- Elymus elymoides: USU "short-lived perennial bunchgrass, 6 to 18 inches tall", withstands high salt, alkali and high lime, sands to clays, 3,500-9,500 ft; sharp awns can injure soft tissue — [USU](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/bottlebrush-squirreltail); USU-Finder max 1.5 ft, bloom May-August. Zones: not found. Flag: short-lived, bristly awns.
+- Hesperostipa comata: USU seedstalks 1-3 ft, bunch up to 4 in across, awn 4-5 in, excessively drained sandy/gravelly soils and shallow clays, 10-18 in rainfall; sharp callus and awns injure animals' eyes and mouths — [USU](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/needle-and-thread); USU-Finder max 4 ft, bloom June-July, alkaline accepted. Not under 24 in at flowering. Zones: not found.
+- Bouteloua curtipendula: JVWCD 18 in-2.5 ft x 18 in-2 ft, full sun, "Low" water, zones 4-9, bloom Jul-Aug, deer tolerant, pollinator Yes; USU-Finder max 3 ft, Jul-Sep, clay/loam/silt/sand/gravel, acidic/alkaline/salt.
+- Sporobolus airoides: JVWCD 4 ft x 3 ft, full sun to part shade, very low, zones 4-9, bloom Jun-Sep, salt tolerant, pollinator No; USU Range Plants clumps 1.5-3 ft tall, alkaline/saline soils, withstands flooding. Conflict on height (JVWCD 4 ft, USU 3 ft). Too big for park strips.
+- Sporobolus cryptandrus: USU 1-2.5 ft, sandy to medium soils, not tolerant of wet soils, warm-season — [USU](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/sand-dropseed); USU-Finder max 3 ft, bloom Jul-Aug. Zones: not found.
+- Pascopyrum smithii: USU-Finder max 2 ft, Jun-Aug, clay/loam/silt/sand, acidic/alkaline/salt; spreading habit and size from USU Range Plants page not captured in this pass ([USU](https://extension.usu.edu/rangeplants/grasses-and-grasslikes/western-wheatgrass), not read for detail).
+Shrubs and trees
+- Chamaebatiaria millefolium: JVWCD 4-6 ft x 4-6 ft, full sun, very low, zones 4-10, bloom Aug-Sep, salt tolerant, deer tolerant, pollinator Yes; Plant Select snippet 5-6 ft, zones 4-8; USU Finder max 6 ft, bloom June-August (bloom months conflict); 1996 USU guide earlier snippet 8x8 ft (unverified). Not under 24 in.
+- Ephedra viridis: JVWCD 2-5 ft x 2-5 ft, full sun, very low, zones 3-6 (JVWCD), well-drained soils required, bloom Apr, pollinator No; USU 1996 guide "2-5' x 2-4'", zone range 3-9 shown in the guide's two-column layout (ambiguous) — [USU guide](https://extension.usu.edu/forestry/files/publications/other-publications/selection-and-culture-landscape-plants-utah.pdf); USU-Finder max 3 ft. Zones conflict (3-6 vs 3-9 uncertain).
+- Philadelphus microphyllus: JVWCD 3 ft x 3 ft, full sun to part shade, "Low", zones 5-9, bloom June, pollinator Yes, deer unknown.
+- Physocarpus malvaceus: JVWCD 3-6 ft x 3-6 ft, sun to part shade, "Low", zone starts 5 (upper limit blank on page), bloom May-Jun, pollinator Yes; USU-Finder max 15 ft, 5250-10000 ft elevation (conflict on height; elevation shows it is a mountain shrub).
+- Holodiscus dumosus: USU 1996 guide: zone 3, deciduous native shrub, full sun, slow growth (size not captured cleanly).
+- Artemisia frigida: USU-Finder max 2 ft, clay to gravel, alkaline/salt, bloom Jul-Sep; USU 1996 guide lists fringed sage (zone 2, water 0 in garbled layout; unverified). JVWCD: no entry.
+- Cercocarpus ledifolius: JVWCD 5-15 ft x 5-15 ft, full sun, very low, zones 3-8, bloom Jun, salt tolerant, pollinator Yes, deer unknown; USU-Finder max 35 ft. Cultivar 'DoubleDown' (var. intricatus) 5-6 ft x 4-5 ft — [JVWCD](https://conservationgardenpark.jvwcd.gov/plants/1706/dwarf-littleleaf-mountain-mahogany). Too large for park strips; fine as large-yard shrub.
+- Cercocarpus intricatus: JVWCD 4-5 ft x 3-4 ft, full sun, very low, zones 4-7, bloom May-Jun, prefers well-drained soils, deer tolerant; USU-Finder max 7 ft.
+- Juniperus scopulorum: JVWCD 30-40 ft x 10-15 ft, full sun, very low, zones 4-9, tolerates alkaline soils, salt tolerant, deer tolerant, pollinator No; USU-Finder max 50 ft, soils clay/sand/gravel acidic/alkaline. Evergreen trees need winter moisture for 2-3 years (JVWCD).
+- Juniperus osteosperma: JVWCD 20 ft x 10 ft, full sun, very low, zones 3-7, salt tolerant, deer tolerant; USU-Finder max 25 ft, alkaline accepted.
+Cactus and succulents
+- Opuntia polyacantha: 6-12 in x 6-12 in, full sun, very low, zones 4-10, bloom May-Jun yellow, deer tolerant, pollinator Yes, spiny, edible, "Do not overwater". Conflict: first-pass report said about 2 ft x 4 ft (Weber Basin PDF, [link](https://weberbasin.gov/FileUploads/DotComWebsite/ConservationClassFiles/64-1.pdf), unread); USDA guide earlier snippet 1-2 ft tall, spreads into wide colonies.
+- O. polyacantha var. erinacea: 4-12 in x 3 ft, full sun, very low, zones 4-10, bloom Apr-Jun, spiny, pollinator Yes, deer tolerant; prefers 45-50 F lows per JVWCD, tolerates brief 10 F.
+- Opuntia basilaris: 2 ft x 4 ft, zones 5-10, bloom May-Jul, prefers light soils. Opuntia imbricata: 4-6 ft x 3-4 ft, not Utah native.
+- Echinocereus triglochidiatus: JVWCD 12 in x 6 in, full sun to part sun, very low, zones 5-10, bloom May-Jun red/orange, spiny, deer tolerant; Red Butte earlier snippet 6 in x 12 in, zones 4-9 (conflict: [Red Butte](https://redbuttegarden.org/plants/species/542/), page body not readable in this pass).
+- Yucca harrimaniae: JVWCD 2-3 ft x 2-3 ft, full sun, very low, zones 4-8, bloom Jun cream/white, salt tolerant, deer tolerant, sharp leaf tips, keep away from traffic; Red Butte 2 ft x 2 ft, very low water, full sun, zones 5-7 — [Red Butte](https://redbuttegarden.org/plants/species/744/). Sizes and zones differ; both recorded. Toxicity: JVWCD notes sap of yuccas mildly toxic to humans.
+- Yucca baileyi 3-4 ft x 3-4 ft, zones 6-10, "may not be entirely winter hardy in Utah"; Y. baccata 4 ft x 4 ft, zones 5-12, bloom May-Jun.
+- Sedum lanceolatum: height, width, zones, water, bloom: not found in any reachable source (JVWCD, Red Butte and USU pages found cover cultivars and non-natives only).
 
 ### Inferences
-- Provisional rejects for small yards: fernbush, alkali sacaton, Cercocarpus ledifolius (tree-sized per first pass), Yucca baileyi and Y. baccata (southern Utah, hardiness doubt). These rest on first-pass notes.
+- Under 24 in (sheet "yes"): Opuntia polyacantha, O. p. var. erinacea (height; width 3 ft), Echinocereus, Poa secunda, Elymus elymoides (to 18 in), Festuca idahoensis (max 2 ft borderline), Koeleria (borderline 18-26 in). Not under 24 in: Hesperostipa comata, Bouteloua curtipendula (up to 30 in), Sporobolus airoides, shrubs, trees, Yucca harrimaniae (2-3 ft).
+- Alkaline tolerance: stated for Elymus, Hesperostipa, Poa, Pascopyrum, Bouteloua, Artemisia frigida, Juniperus; stated absent for Koeleria (no information). Sheet pH min/max cannot be filled from these sources.
 
 ### Gaps
-- Suckering, short life, deer resistance (only Harriman yucca found), toxicity, and spines beyond the obvious: not found.
-- Alkaline clay tolerance for every species: not found (Hesperostipa comata tolerates alkaline soils per USU, but clay not stated).
+- pH ranges, drainage classes, USDA zones for the four small bunchgrasses (except Bouteloua), Sedum lanceolatum size/zones, bloom for several shrubs: not found. Toxicity beyond yucca sap: not found.
 
-## Next step
-Allow the blocked hosts, then fetch: JVWCD plant pages (one per species), USDA PLANTS county maps, SEINet county checklists, and Red Butte species pages (redbuttegarden.org/plants/species/N). Those hold nearly every missing field.
+## 3. Fit for Wasatch Front yards, problems, and rejections
+
+### Takeaway
+Best fits for park strips and small beds: Poa secunda, Elymus elymoides (short-lived), Koeleria macrantha, Festuca idahoensis, Opuntia polyacantha, Echinocereus triglochidiatus, Sedum lanceolatum (size unknown). Reject for the sheet or restrict: tall, non-Wasatch Front or non-native entries below.
+
+### Cited Findings
+- Utah Water Savers rebate bans grass on park strips, slopes and areas under 8 ft wide (first-pass report, not rechecked) — [flyer](https://conservewater.utah.gov/wp-content/uploads/2023/05/UWS-Grass-Replacement-042823.pdf); bunchgrasses may or may not count as "grass" there; not verified.
+- JVWCD tags only Yucca glauca (not Utah native per JVWCD) as a "Park Strip Plant" among the cacti and yuccas checked; native yuccas and pricklypears are tagged Infill, Foundation or Perimeter.
+- Hesperostipa comata and Elymus elymoides: awns injure animals (USU); problem near play areas and pets.
+- Elymus elymoides: short-lived (USU). Poa secunda: dormant after late spring (USU).
+- Rocky Mountain juniper needs winter water for years 1-3 and is large (JVWCD, above).
+- Opuntia and Echinocereus: spines; "do not overwater" (JVWCD).
+
+### Inferences
+- Reject or exclude: Sporobolus airoides (3-4 ft, too big for park strips; keep only for large alkaline sites), Cercocarpus ledifolius, Juniperus scopulorum, J. osteosperma (tree size), Chamaebatiaria (4-6 ft; Utah native elsewhere, not Wasatch Front), Opuntia imbricata and Yucca glauca (not Utah native per JVWCD), Muhlenbergia porteri/wrightii/montana (no Wasatch Front record found), Bouteloua curtipendula (Utah native only in south/east counties; 2.5 ft), Yucca baileyi and Y. baccata (southern; baileyi flagged by JVWCD as possibly not hardy), Philadelphus microphyllus and Ephedra viridis only as "Utah native elsewhere" with caveats, Physocarpus malvaceus (mountain shrub, 3-15 ft), Pascopyrum smithii (spreading, rhizomatous per first pass; not confirmed in this pass), pink muhly (not Utah native).
+- Sheet candidates for add: Koeleria macrantha, Festuca idahoensis, Poa secunda, Elymus elymoides, Hesperostipa comata (taller), Opuntia polyacantha, Echinocereus triglochidiatus, Sedum lanceolatum (many fields blank), Yucca harrimaniae (as Utah native elsewhere), Holodiscus dumosus, Cercocarpus intricatus (Utah County).
+
+### Gaps
+- Suckering/short-lived data for shrubs, and real-world performance in alkaline clay: no source found. First-pass claims that Koeleria will not grow in clay are from non-Utah sources; USU-Finder lists no soil data for it.
+- Plant Select and Red Butte pages for most species were not read (Red Butte pages carry only habit, water, exposure, zones, size, flower colour).
