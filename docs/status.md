@@ -5,15 +5,12 @@ at the end of each piece of work.
 
 ## What is live
 
-> **Deploys have failed since 15 November 2026.** Cloudflare rejects the
-> `CLOUDFLARE_API_TOKEN` GitHub secret (authentication error 10000). All three
-> Workers were last updated on 11 November, so everything merged since then
-> is **not live**: the plan generator, the plan document and email (#31), rate
-> limits and the closed API address (#30), the 31 new plants (#36) and the
-> submission-ready plan document. The plant import also runs the old 33-row
-> sheet, because the ingest Worker carries the sheet in its code. Fix: a new
-> token from the "Edit Cloudflare Workers" template, saved as that secret;
-> then re-run **Deploy**, then **Run ingestion** with `plants`.
+> **Deploys failed from 15 November to 9 December 2026** because Cloudflare
+> rejected the `CLOUDFLARE_API_TOKEN` GitHub secret. The owner replaced the
+> token on 9 December; the deploy then succeeded and the plant import loaded
+> 64 plants. Tokens can expire: if deploys fail with authentication error
+> 10000 again, replace the token (steps in
+> [operating-without-local.md](operating-without-local.md)).
 
 grownativo.com runs on two Cloudflare Workers, deployed from `main`:
 
@@ -22,8 +19,7 @@ grownativo.com runs on two Cloudflare Workers, deployed from `main`:
   (`workers_dev = false`); the site reaches it through its `API` service
   binding.
 
-What a visitor can do once the deploy is fixed (only items 1, 2, 5 and 6
-were live on 11 November):
+What a visitor can do today:
 
 1. Type an address on `/start`.
 2. See the report on `/report`: zone, frost dates, soil, sun, and a yard
@@ -72,14 +68,14 @@ The reviewer works on `/admin/review`, behind Cloudflare Access.
 | `RESEND_API_KEY` | `nativeplants-api` | **Not set.** Until it is, the email form shows an error and sends nothing |
 | `ALERT_WEBHOOK_URL` | both | Not set (optional). Errors still go to Workers Logs |
 
-**Database contents** (dev branch, last checked 15 November 2026): 33 plants,
-all drafts; 128 photo candidates; 0 review decisions; 0 published.
+**Database contents** (dev branch, last checked 9 December 2026): 64 plants,
+all drafts; 128 photo candidates (first 33 only); 0 review decisions; 0
+published.
 
 ## What is left for launch
 
 **For the owner (not code):**
 
-- Fix the deploy (see "What is live" above). Nothing new ships until then.
 - Ask a Utah Water Savers technician, through the portal, whether a plan like
   ours is acceptable. Send a sample of a real yard.
 - Utah Water Savers now says "up to $3 per square foot", depending on the
@@ -89,8 +85,8 @@ all drafts; 128 photo candidates; 0 review decisions; 0 published.
   6 December from the research (see
   [plant-draft-review-2026-12.md](plant-draft-review-2026-12.md)). Then set
   `PLANNER_PLANTS = "published"`.
-- Load the new rows: once the deploy works, run **Actions → Run ingestion**
-  with `plants`. The database still holds 33 (checked 9 December).
+- The 31 new plants have no photo candidates yet (the 128 candidates are for
+  the first 33), so their review page shows no photos.
 - Resend: verify `grownativo.com` in Resend, then add `RESEND_API_KEY` on
   `nativeplants-api`. Steps in [plan-pack.md](plan-pack.md).
 - Optional: `ALERT_WEBHOOK_URL` on both Workers.
