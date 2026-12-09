@@ -78,8 +78,11 @@ published.
 
 - Ask a Utah Water Savers technician, through the portal, whether a plan like
   ours is acceptable. Send a sample of a real yard.
-- Utah Water Savers now says "up to $3 per square foot", depending on the
-  city. Our rebate data says $2. Confirm the rate for each city we serve.
+- Rebates are four programs, not one (research, 9 December:
+  [reports/Wasatch Front lawn rebate programs.md](../reports/Wasatch%20Front%20lawn%20rebate%20programs.md)).
+  Our $2 rate matches no Wasatch Front city. Confirm the open questions in
+  that report by phone or email, especially whether Weber Basin (Davis and
+  Weber counties) is closed until 3 March 2027.
 
 - Rachel's review of the 64 plants (0 done): the first 33, and 31 added on
   6 December from the research (see
@@ -101,6 +104,10 @@ published.
 
 **To build, next** (the order agreed on 9 December):
 
+0. **Per-program rebates** (before launch): a city-to-program lookup, a record
+   for each of Central Utah (main and rural), Jordan Valley and Weber Basin,
+   with its own rate, cover %, rules and application link. The full list is
+   in the rebate report's "What this means for our product".
 1. **The plan on the real property outline**, from the county parcel and the
    house footprint the yard estimate already fetches, so the drawing shows
    the house, the street and north.
