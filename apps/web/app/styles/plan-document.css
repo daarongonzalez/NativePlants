@@ -196,6 +196,34 @@
   font-weight: normal;
 }
 
+/* How to apply: screen only, so the uploaded PDF holds just the plan. */
+.pd-apply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--card-pad);
+  background: var(--paper);
+  border: var(--border-2) solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-5);
+}
+.pd-apply .lp-h3 {
+  color: var(--green);
+}
+
+/* The project description, ready to paste into the application. */
+.pd-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-20);
+  background: var(--paper);
+  border: var(--border-2) solid var(--line);
+  border-radius: var(--radius-card);
+}
+
 /* Rules and steps. */
 .pd-rules,
 .pd-checklist {
@@ -300,14 +328,33 @@
 }
 
 @media print {
+  /*
+   * Let sections run on from page to page, and keep only the small pieces
+   * whole. Holding whole sections together left most pages half empty.
+   */
   .pd-main {
-    gap: var(--space-24);
+    display: block;
+  }
+  .pd-main > * + * {
+    margin-top: var(--space-24);
+  }
+  .pd-section {
+    break-inside: auto;
+  }
+  .pd-section .lp-h3 {
+    break-after: avoid;
+  }
+  .pd-summary,
+  .pd-drawing-wrap,
+  .pd-description,
+  .pd-table tr,
+  .pd-checklist li,
+  .pd-rules li,
+  .pd-steps li {
+    break-inside: avoid;
   }
   .pd-summary > div,
   .pd-drawing {
     background: none;
-  }
-  .pd-section--drawing {
-    break-after: page;
   }
 }

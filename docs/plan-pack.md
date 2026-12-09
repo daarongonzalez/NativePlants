@@ -204,3 +204,31 @@ to the email. The browser's own "Save as PDF" covers it for now.
 **Next: step 3, selling.** Stripe Checkout for the plan pack ($29 to $49 to
 test) and the reviewed plan ($99 to $149). Needs a Stripe account; test-mode
 keys are enough to build and try it.
+
+**Step 2b: a plan ready to upload (9 December 2026).**
+
+Utah Water Savers' application is online only: the homeowner uploads photos of
+the current yard and "a landscape plan", which "must be unique to your
+property/project (professional designs are not required)". We cannot submit
+for them, so the plan document is now the file they upload.
+
+- The printed document reads in the order a technician needs it: the
+  header with address and area, the drawing (now with its width and depth),
+  plants, a **project description**, **drip irrigation**, the rules, the
+  steps and the ground.
+- The project description is written in the homeowner's voice by
+  `packages/engine/src/application.ts`. It says only what the plan check
+  supports: the cover, kept lawn and park strip sentences appear only when
+  those rules pass. Tested on the real Utah rules.
+- Drip irrigation lists the program's drip rules as a parts list, with an
+  emitter count (our estimate: one per plant).
+- A screen-only **How to apply with this plan** box lists the three uploads,
+  a photo guide and a button to copy the description. It is left out of the
+  print, so the uploaded file holds only the plan.
+- The lawn-width and hardscape checks now say that the rules cover the whole
+  yard, not just the planned area.
+- Print no longer starts each section on a new page: a front-yard plan went
+  from 7 pages to 5.
+
+Still open: north and the house on the drawing (needs the property outline),
+a one-click PDF, and a technician's view of whether the format is accepted.
