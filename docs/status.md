@@ -1,9 +1,19 @@
 # Where Nativo stands
 
-Status: 6 December 2026. **Start here** in a new session. Update this page
+Status: 9 December 2026. **Start here** in a new session. Update this page
 at the end of each piece of work.
 
 ## What is live
+
+> **Deploys have failed since 15 November 2026.** Cloudflare rejects the
+> `CLOUDFLARE_API_TOKEN` GitHub secret (authentication error 10000). All three
+> Workers were last updated on 11 November, so everything merged since then
+> is **not live**: the plan generator, the plan document and email (#31), rate
+> limits and the closed API address (#30), the 31 new plants (#36) and the
+> submission-ready plan document. The plant import also runs the old 33-row
+> sheet, because the ingest Worker carries the sheet in its code. Fix: a new
+> token from the "Edit Cloudflare Workers" template, saved as that secret;
+> then re-run **Deploy**, then **Run ingestion** with `plants`.
 
 grownativo.com runs on two Cloudflare Workers, deployed from `main`:
 
@@ -12,15 +22,19 @@ grownativo.com runs on two Cloudflare Workers, deployed from `main`:
   (`workers_dev = false`); the site reaches it through its `API` service
   binding.
 
-What a visitor can do today:
+What a visitor can do once the deploy is fixed (only items 1, 2, 5 and 6
+were live on 11 November):
 
 1. Type an address on `/start`.
 2. See the report on `/report`: zone, frost dates, soil, sun, and a yard
    estimate from county lot records and an aerial photo.
 3. Plan a bed on `/plan`, by hand or with **"Draw a plan for me"**, and check
    it against the Utah rebate rules.
-4. Open the **plan document** (`/plan/document?p=…`): drawing, plants table,
-   rules, steps. Print it, or have it emailed (once Resend is set up).
+4. Open the **plan document** (`/plan/document?p=…`), ready to upload to
+   Utah Water Savers: drawing with dimensions, plants, a project description
+   in the gardener's voice, drip irrigation, rules and steps. A screen-only
+   "How to apply" box lists what to upload. Print it, or have it emailed (once
+   Resend is set up).
 5. Save plants to **My plant list** (`/list`, stored in the browser).
 6. Read the content pages: About, FAQ, rebates, two guides, privacy, terms.
 
@@ -65,12 +79,18 @@ all drafts; 128 photo candidates; 0 review decisions; 0 published.
 
 **For the owner (not code):**
 
+- Fix the deploy (see "What is live" above). Nothing new ships until then.
+- Ask a Utah Water Savers technician, through the portal, whether a plan like
+  ours is acceptable. Send a sample of a real yard.
+- Utah Water Savers now says "up to $3 per square foot", depending on the
+  city. Our rebate data says $2. Confirm the rate for each city we serve.
+
 - Rachel's review of the 64 plants (0 done): the first 33, and 31 added on
   6 December from the research (see
   [plant-draft-review-2026-12.md](plant-draft-review-2026-12.md)). Then set
   `PLANNER_PLANTS = "published"`.
-- Load the new rows: after merging, run **Actions → Run ingestion** with
-  `plants`. Until then the database still holds 33.
+- Load the new rows: once the deploy works, run **Actions → Run ingestion**
+  with `plants`. The database still holds 33 (checked 9 December).
 - Resend: verify `grownativo.com` in Resend, then add `RESEND_API_KEY` on
   `nativeplants-api`. Steps in [plan-pack.md](plan-pack.md).
 - Optional: `ALERT_WEBHOOK_URL` on both Workers.
@@ -83,9 +103,14 @@ all drafts; 128 photo candidates; 0 review decisions; 0 published.
 - Flip the draft flags on the reviewed pages.
 - A check on a real phone, and a test restore of a database backup.
 
-**To build, next:**
+**To build, next** (the order agreed on 9 December):
 
-1. **Selling the plan.** Stripe Checkout, one-off payments, no accounts.
+1. **The plan on the real property outline**, from the county parcel and the
+   house footprint the yard estimate already fetches, so the drawing shows
+   the house, the street and north.
+2. **One-click PDF download** (Cloudflare Browser Rendering), so phones get a
+   clean file to upload.
+3. **Selling the plan.** Stripe Checkout, one-off payments, no accounts.
    Proposed split, prices to test:
    - Free: report, planner, rebate check.
    - Plan pack ($29–49): "Draw a plan for me", the plan document and email.
@@ -93,8 +118,8 @@ all drafts; 128 photo candidates; 0 review decisions; 0 published.
 
    Needs a Stripe test account; ask for the key with the credential form, not
    in chat. Design notes in [plan-pack.md](plan-pack.md).
-2. Later: approved photos copied to R2, guides 3 to 6, a server-made PDF,
-   tidier Neon branch names (live reads `dev`).
+4. Later: approved photos copied to R2, guides 3 to 6, tidier Neon branch
+   names (live reads `dev`).
 
 **Parked by decision:** photo upload, while the address estimate gives the
 square footage ([scope.md](scope.md)).
