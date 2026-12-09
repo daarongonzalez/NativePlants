@@ -1,6 +1,6 @@
 # Where Nativo stands
 
-Status: 15 November 2026. **Start here** in a new session. Update this page
+Status: 6 December 2026. **Start here** in a new session. Update this page
 at the end of each piece of work.
 
 ## What is live
@@ -65,8 +65,12 @@ all drafts; 128 photo candidates; 0 review decisions; 0 published.
 
 **For the owner (not code):**
 
-- Rachel's review of the 33 plants (0 done). Then set
+- Rachel's review of the 64 plants (0 done): the first 33, and 31 added on
+  6 December from the research (see
+  [plant-draft-review-2026-12.md](plant-draft-review-2026-12.md)). Then set
   `PLANNER_PLANTS = "published"`.
+- Load the new rows: after merging, run **Actions → Run ingestion** with
+  `plants`. Until then the database still holds 33.
 - Resend: verify `grownativo.com` in Resend, then add `RESEND_API_KEY` on
   `nativeplants-api`. Steps in [plan-pack.md](plan-pack.md).
 - Optional: `ALERT_WEBHOOK_URL` on both Workers.
@@ -97,6 +101,18 @@ square footage ([scope.md](scope.md)).
 
 **Researched, not started:** moving the API to Bun and SQLite (or Cloudflare
 D1). Findings in [bun-sqlite-research.md](bun-sqlite-research.md).
+
+**Plant list research (5 December 2026):** a second pass read Conservation
+Garden Park's plant database, USU Extension's lists, Plant Select and county
+records. It recommends 31 natives to add (33 to about 64), with 28 more on a
+bench (about 92), sorted into ready for review, needs a check, and rejected.
+It also lists problems with plants already on the sheet. Report in
+[reports/Wasatch Front native plants verified.md](../reports/Wasatch%20Front%20native%20plants%20verified.md);
+notes in `research_notes/`. The 31 are now in the plant sheet as drafts
+(64 rows), with a note for Rachel on which values are sourced and which are
+estimates: [plant-draft-review-2026-12.md](plant-draft-review-2026-12.md). Red Butte sale lists, Reddit, Localscapes and the Utah Native
+Plant Society could not be read. Pages are read with a curl helper, because
+the cloud environment's web page tool ignores its allowed sites.
 
 ## Working in this repo
 
