@@ -15,7 +15,7 @@ import {
 } from "@np/db";
 import { recommend } from "@np/engine";
 import { goalsSchema, reportError, siteProfileSchema, sunExposureSchema } from "@np/shared";
-import { CensusGeocodeClient, UsgsElevationClient } from "@np/sources";
+import { UsgsElevationClient, wasatchGeocoder } from "@np/sources";
 import { requireAuth } from "./auth";
 import type { Env, Variables } from "./env";
 import { toDomainProfile } from "./profile";
@@ -174,7 +174,7 @@ protectedRoutes.post("/sites/:id/resolve", async (c) => {
   const sunExposure = body.data.sunExposure ?? sunExposureSchema.safeParse(site.sunExposure).data;
 
   const outcome = await resolveSite(
-    { db, geocoder: new CensusGeocodeClient(), elevation: new UsgsElevationClient() },
+    { db, geocoder: wasatchGeocoder(), elevation: new UsgsElevationClient() },
     owner,
     { id: site.id, addressText: site.addressText, latitude: site.latitude, longitude: site.longitude },
     sunExposure ? { sunExposure } : {},

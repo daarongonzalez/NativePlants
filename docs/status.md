@@ -127,6 +127,11 @@ published.
 **Parked by decision:** photo upload, while the address estimate gives the
 square footage ([scope.md](scope.md)).
 
+**Address lookup (19 December 2026):** the Census geocoder misses some Utah
+streets (a real American Fork grid address had no match in any spelling).
+Lookups now fall back to Utah's official address points (UGRC) when Census
+finds nothing or is down (`wasatchGeocoder` in `packages/sources`).
+
 **Researched, not started:** moving the API to Bun and SQLite (or Cloudflare
 D1). Findings in [bun-sqlite-research.md](bun-sqlite-research.md).
 
