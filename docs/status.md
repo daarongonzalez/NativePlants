@@ -1,9 +1,16 @@
 # Where Nativo stands
 
-Status: 6 December 2026. **Start here** in a new session. Update this page
+Status: 9 December 2026. **Start here** in a new session. Update this page
 at the end of each piece of work.
 
 ## What is live
+
+> **Deploys failed from 15 November to 9 December 2026** because Cloudflare
+> rejected the `CLOUDFLARE_API_TOKEN` GitHub secret. The owner replaced the
+> token on 9 December; the deploy then succeeded and the plant import loaded
+> 64 plants. Tokens can expire: if deploys fail with authentication error
+> 10000 again, replace the token (steps in
+> [operating-without-local.md](operating-without-local.md)).
 
 grownativo.com runs on two Cloudflare Workers, deployed from `main`:
 
@@ -19,8 +26,11 @@ What a visitor can do today:
    estimate from county lot records and an aerial photo.
 3. Plan a bed on `/plan`, by hand or with **"Draw a plan for me"**, and check
    it against the Utah rebate rules.
-4. Open the **plan document** (`/plan/document?p=…`): drawing, plants table,
-   rules, steps. Print it, or have it emailed (once Resend is set up).
+4. Open the **plan document** (`/plan/document?p=…`), ready to upload to
+   Utah Water Savers: drawing with dimensions, plants, a project description
+   in the gardener's voice, drip irrigation, rules and steps. A screen-only
+   "How to apply" box lists what to upload. Print it, or have it emailed (once
+   Resend is set up).
 5. Save plants to **My plant list** (`/list`, stored in the browser).
 6. Read the content pages: About, FAQ, rebates, two guides, privacy, terms.
 
@@ -58,19 +68,28 @@ The reviewer works on `/admin/review`, behind Cloudflare Access.
 | `RESEND_API_KEY` | `nativeplants-api` | **Not set.** Until it is, the email form shows an error and sends nothing |
 | `ALERT_WEBHOOK_URL` | both | Not set (optional). Errors still go to Workers Logs |
 
-**Database contents** (dev branch, last checked 15 November 2026): 33 plants,
-all drafts; 128 photo candidates; 0 review decisions; 0 published.
+**Database contents** (dev branch, last checked 9 December 2026): 64 plants,
+all drafts; 128 photo candidates (first 33 only); 0 review decisions; 0
+published.
 
 ## What is left for launch
 
 **For the owner (not code):**
 
+- Ask a Utah Water Savers technician, through the portal, whether a plan like
+  ours is acceptable. Send a sample of a real yard.
+- Rebates are four programs, not one (research, 9 December:
+  [reports/Wasatch Front lawn rebate programs.md](../reports/Wasatch%20Front%20lawn%20rebate%20programs.md)).
+  Our $2 rate matches no Wasatch Front city. Confirm the open questions in
+  that report by phone or email, especially whether Weber Basin (Davis and
+  Weber counties) is closed until 3 March 2027.
+
 - Rachel's review of the 64 plants (0 done): the first 33, and 31 added on
   6 December from the research (see
   [plant-draft-review-2026-12.md](plant-draft-review-2026-12.md)). Then set
   `PLANNER_PLANTS = "published"`.
-- Load the new rows: after merging, run **Actions → Run ingestion** with
-  `plants`. Until then the database still holds 33.
+- The 31 new plants have no photo candidates yet (the 128 candidates are for
+  the first 33), so their review page shows no photos.
 - Resend: verify `grownativo.com` in Resend, then add `RESEND_API_KEY` on
   `nativeplants-api`. Steps in [plan-pack.md](plan-pack.md).
 - Optional: `ALERT_WEBHOOK_URL` on both Workers.
@@ -83,9 +102,18 @@ all drafts; 128 photo candidates; 0 review decisions; 0 published.
 - Flip the draft flags on the reviewed pages.
 - A check on a real phone, and a test restore of a database backup.
 
-**To build, next:**
+**To build, next** (the order agreed on 9 December):
 
-1. **Selling the plan.** Stripe Checkout, one-off payments, no accounts.
+0. **Per-program rebates** (before launch): a city-to-program lookup, a record
+   for each of Central Utah (main and rural), Jordan Valley and Weber Basin,
+   with its own rate, cover %, rules and application link. The full list is
+   in the rebate report's "What this means for our product".
+1. **The plan on the real property outline**, from the county parcel and the
+   house footprint the yard estimate already fetches, so the drawing shows
+   the house, the street and north.
+2. **One-click PDF download** (Cloudflare Browser Rendering), so phones get a
+   clean file to upload.
+3. **Selling the plan.** Stripe Checkout, one-off payments, no accounts.
    Proposed split, prices to test:
    - Free: report, planner, rebate check.
    - Plan pack ($29–49): "Draw a plan for me", the plan document and email.
@@ -93,8 +121,8 @@ all drafts; 128 photo candidates; 0 review decisions; 0 published.
 
    Needs a Stripe test account; ask for the key with the credential form, not
    in chat. Design notes in [plan-pack.md](plan-pack.md).
-2. Later: approved photos copied to R2, guides 3 to 6, a server-made PDF,
-   tidier Neon branch names (live reads `dev`).
+4. Later: approved photos copied to R2, guides 3 to 6, tidier Neon branch
+   names (live reads `dev`).
 
 **Parked by decision:** photo upload, while the address estimate gives the
 square footage ([scope.md](scope.md)).

@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { data, Form, Link, useActionData, useNavigation } from "react-router";
 import type { Route } from "./+types/plan.document";
 import flowStyles from "../styles/flow.css?url";
 import docStyles from "../styles/plan-document.css?url";
-import { checkPlan, plantsForSquares } from "@np/engine";
+import { checkPlan, emitterCount, plantsForSquares, projectDescription } from "@np/engine";
 import { SQUARE_FT, textureClass, type PlanPlant, type RuleOutcome, type RuleStage } from "@np/shared";
 import { api } from "../lib/api.server";
 import { enforceLimit } from "../lib/limits.server";
@@ -67,6 +68,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   // A plant that is no longer offered cannot be checked or bought: say so rather than guess.
   const missing = ids.length - used.length;
   const check = checkPlan(program, plan, used);
+  const description = projectDescription({ layout: plan, check, plants: used, rules: program.rules, address: place?.address });
 
   return {
     plan,
@@ -75,6 +77,8 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     used,
     missing,
     check,
+    description,
+    emitters: emitterCount(check),
     profile: profileRes && profileRes.ok ? profileRes.data : null,
     createdOn: new Date().toISOString(),
     planCode: encodePlan(plan),
@@ -113,7 +117,7 @@ function PlanDrawing({ plan, keyOf }: { plan: Route.ComponentProps["loaderData"]
   const streetSide = plan.areaKind !== "back";
   return (
     <svg
-      viewBox={`${-pad} ${-pad} ${W + pad * 2} ${H + pad * 3}`}
+      viewBox={`${-pad} ${-pad} ${W + pad * 3} ${H + pad * 3}`}
       className="pd-drawing"
       role="img"
       aria-label={`Plan drawing, ${plan.widthFt} by ${plan.depthFt} feet, in 5 foot squares`}
@@ -139,7 +143,10 @@ function PlanDrawing({ plan, keyOf }: { plan: Route.ComponentProps["loaderData"]
       })}
       <rect x={0} y={0} width={W} height={H} className="pd-outline" />
       <text x={W / 2} y={H + 7} textAnchor="middle" className="pd-edge-label">
-        {streetSide ? "street side" : "house side"}
+        {streetSide ? "street side" : "house side"} · {plan.widthFt} ft
+      </text>
+      <text x={W + 5} y={H / 2} textAnchor="middle" transform={`rotate(90 ${W + 5} ${H / 2})`} className="pd-edge-label">
+        {plan.depthFt} ft
       </text>
       {/* Scale: 10 ft. */}
       <line x1={0} y1={H + 14} x2={2 * s} y2={H + 14} className="pd-scale" />
@@ -150,8 +157,24 @@ function PlanDrawing({ plan, keyOf }: { plan: Route.ComponentProps["loaderData"]
   );
 }
 
+/** Copies the description for pasting into the application. Screen only. */
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      className="lp-button lp-button--paper fl-button-link no-print"
+      onClick={() => {
+        void navigator.clipboard?.writeText(text).then(() => setCopied(true));
+      }}
+    >
+      {copied ? "Copied" : "Copy the description"}
+    </button>
+  );
+}
+
 export default function PlanDocument({ loaderData }: Route.ComponentProps) {
-  const { plan, place, program, used, missing, check, profile, createdOn, planCode } = loaderData;
+  const { plan, place, program, used, missing, check, description, emitters, profile, createdOn, planCode } = loaderData;
   const sent = useActionData<typeof action>();
   const sending = useNavigation().state === "submitting";
 
@@ -219,11 +242,50 @@ export default function PlanDocument({ loaderData }: Route.ComponentProps) {
           )}
         </header>
 
+        <section className="pd-apply no-print" aria-labelledby="pd-apply-title">
+          <h2 id="pd-apply-title" className="lp-h3">
+            How to apply with this plan
+          </h2>
+          <p className="lp-body-sm">
+            The {program.name} asks for three things: photos of your yard as it is now, a landscape plan, and a short
+            description of what replaces the lawn.
+          </p>
+          <ul className="pd-checklist">
+            <li>
+              <span className="pd-box" aria-hidden="true" />
+              <span>
+                <strong>This plan.</strong> Save it as a PDF with the button above and upload it as your landscape plan. It is
+                drawn for your property, which the program requires.
+              </span>
+            </li>
+            <li>
+              <span className="pd-box" aria-hidden="true" />
+              <span>
+                <strong>Photos, taken now, before you change anything.</strong> The whole area from the{" "}
+                {plan.areaKind === "back" ? "house" : "street"}; each corner, looking across; and a close-up that shows the grass
+                is green and alive. The lawn must still be alive at the first site visit.
+              </span>
+            </li>
+            <li>
+              <span className="pd-box" aria-hidden="true" />
+              <span>
+                <strong>The project description.</strong> It is in section 3. Copy it into the application, and edit it if
+                anything changes.
+              </span>
+            </li>
+          </ul>
+          <CopyButton text={description} />
+          <p className="fl-source">What to upload: the {program.name}'s application rules. The photo list is our advice.</p>
+        </section>
+
+
         <section className="pd-section pd-section--drawing" aria-labelledby="pd-drawing-title">
           <h2 id="pd-drawing-title" className="lp-h3">
             1. The plan, seen from above
           </h2>
-          <p className="lp-body-sm">Each square is 5 by 5 ft. Letters match the plant list. This is the drawing the program asks for.</p>
+          <p className="lp-body-sm">
+            {plan.widthFt} by {plan.depthFt} ft. Each square is 5 by 5 ft. Letters match the plant list.
+          </p>
           <div className="pd-drawing-wrap">
             <PlanDrawing plan={plan} keyOf={keyOf} />
             <ul className="pd-key">
@@ -279,9 +341,54 @@ export default function PlanDocument({ loaderData }: Route.ComponentProps) {
           </p>
         </section>
 
+        <section className="pd-section" aria-labelledby="pd-desc-title">
+          <h2 id="pd-desc-title" className="lp-h3">
+            3. Project description
+          </h2>
+          <div className="pd-description">
+            <p className="lp-body-sm">{description}</p>
+          </div>
+        </section>
+
+        <section className="pd-section" aria-labelledby="pd-drip-title">
+          <h2 id="pd-drip-title" className="lp-h3">
+            4. Drip irrigation
+          </h2>
+          <p className="lp-body-sm">The program pays only for drip irrigation. This area needs:</p>
+          <ul className="pd-checklist">
+            <li>
+              <span className="pd-box" aria-hidden="true" />
+              <span>
+                <strong>A drip zone of its own,</strong> on its own valve, not shared with any sprinklers.
+              </span>
+            </li>
+            <li>
+              <span className="pd-box" aria-hidden="true" />
+              <span>
+                <strong>A filter and a pressure reducer</strong> on that zone, where you can see and reach them.
+              </span>
+            </li>
+            <li>
+              <span className="pd-box" aria-hidden="true" />
+              <span>
+                <strong>One kind of drip on the zone.</strong> We suggest single emitters, one at each plant: about{" "}
+                <span className="np-value">{formatNumber(emitters)}</span>.
+              </span>
+            </li>
+            <li>
+              <span className="pd-box" aria-hidden="true" />
+              <span>
+                <strong>Emitters of 5 gallons an hour or less.</strong> No micro-sprays, bubblers, adjustable emitters or soaker
+                hoses.
+              </span>
+            </li>
+          </ul>
+          <p className="fl-source">The program's drip rules, listed in section 5. The emitter count is our estimate: one per plant.</p>
+        </section>
+
         <section className="pd-section" aria-labelledby="pd-rules-title">
           <h2 id="pd-rules-title" className="lp-h3">
-            3. The rebate rules
+            5. The rebate rules
           </h2>
           <ul className="pd-rules">
             {planChecks.map((o: RuleOutcome) => (
@@ -317,12 +424,12 @@ export default function PlanDocument({ loaderData }: Route.ComponentProps) {
 
         <section className="pd-section" aria-labelledby="pd-steps-title">
           <h2 id="pd-steps-title" className="lp-h3">
-            4. What to do, in order
+            6. What to do, in order
           </h2>
           <ol className="pd-steps">
             <li>
-              <strong>Apply while your lawn is still green.</strong> Send photos of the lawn now, this drawing and a short
-              description to the {program.name}
+              <strong>Apply while your lawn is still green.</strong> Upload this plan, photos of the lawn as it is now and
+              the description in section 3 to the {program.name}
               {program.applicationUrl ? ` (${program.applicationUrl.replace(/^https?:\/\//, "")})` : ""}.
             </li>
             <li>
@@ -345,7 +452,7 @@ export default function PlanDocument({ loaderData }: Route.ComponentProps) {
         {v && (
           <section className="pd-section" aria-labelledby="pd-ground-title">
             <h2 id="pd-ground-title" className="lp-h3">
-              5. Your ground
+              7. Your ground
             </h2>
             <dl className="pd-summary pd-summary--ground">
               <div>

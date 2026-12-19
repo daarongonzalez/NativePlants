@@ -241,10 +241,14 @@ function outcomeFor(rule: RebateRule, ctx: Context): RuleOutcome {
     case "lawn_width": {
       const minFt = num(p, "minFt", 8);
       const lawn = ctx.layout.cells.filter((c) => c.kind === "lawn").length;
-      if (lawn === 0) return out("pass", "No lawn left in this area.", null);
+      if (lawn === 0) return out("pass", `No lawn left in this area. Any lawn elsewhere in your yard must also be at least ${minFt} ft wide.`, null);
       const narrow = narrowLawnSquares(ctx.layout.cells, ctx.columns, minFt).length;
       return narrow === 0
-        ? out("pass", `Every patch of lawn left is at least ${minFt} ft wide, measured in 5 ft squares. Check real widths with a tape.`, null)
+        ? out(
+            "pass",
+            `Every patch of lawn left is at least ${minFt} ft wide, measured in 5 ft squares. Check real widths with a tape, including lawn next to this area.`,
+            null,
+          )
         : out(
             "fail",
             `${narrow} square${narrow === 1 ? "" : "s"} of lawn sit in a strip narrower than ${minFt} ft. Widen them or convert them.`,
@@ -258,7 +262,11 @@ function outcomeFor(rule: RebateRule, ctx: Context): RuleOutcome {
       const pct = Math.round(ctx.hardscapePct);
       const where = kind === "back" ? "a backyard" : "a front yard";
       return ctx.hardscapePct <= max
-        ? out("pass", `Pavers cover ${pct}% of this area. The limit for ${where} is ${max}%.`, pct)
+        ? out(
+            "pass",
+            `Pavers cover ${pct}% of this area. The limit for ${where} is ${max}%, counting patios, paths and driveways across the whole ${kind === "back" ? "backyard" : "front yard"}.`,
+            pct,
+          )
         : out("fail", `Pavers cover ${pct}% of this area, over the ${max}% limit for ${where}.`, pct);
     }
 
