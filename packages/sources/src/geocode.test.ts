@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { CensusGeocodeClient } from "./geocode";
-import { SourceShapeError } from "./types";
+import { CensusGeocodeClient, FallbackGeocodeClient, UtahAddressPointClient, parseUtahAddress } from "./geocode";
+import { SourceShapeError, type GeocodeClient } from "./types";
 
 /**
  * Fixture responses in the shape the Census geocoder returns.
@@ -116,5 +116,105 @@ describe("Census geocoder", () => {
   it("throws on an HTTP error", async () => {
     const client = new CensusGeocodeClient(respondWith({}, 503));
     await expect(client.geocode("x")).rejects.toThrow(/503/);
+  });
+});
+
+/**
+ * UTAH_POINT is a response captured from Utah's address points (UGRC) on
+ * 19 December 2026 for American Fork City Hall, 51 E Main St.
+ */
+const UTAH_POINT = {
+  features: [
+    {
+      attributes: { FullAdd: "51 E MAIN ST", City: "AMERICAN FORK", ZipCode: "84003" },
+      geometry: { x: -111.79731814989579, y: 40.37702380730375 },
+    },
+  ],
+};
+
+describe("parseUtahAddress", () => {
+  it("splits street, city and ZIP at the comma", () => {
+    expect(parseUtahAddress("51 E Main St, American Fork UT 84003")).toEqual({ streets: ["51 E MAIN ST"], zip: "84003", cities: ["AMERICAN FORK"] });
+  });
+
+  it("reads a Utah grid address", () => {
+    expect(parseUtahAddress("702 E 480 S, American Fork UT 84003")?.streets).toEqual(["702 E 480 S"]);
+  });
+
+  it("shortens words to the state's form", () => {
+    expect(parseUtahAddress("51 East Main Street, American Fork, Utah 84003")?.streets).toEqual(["51 E MAIN ST"]);
+  });
+
+  it("tries every leading run of words when there is no comma", () => {
+    const q = parseUtahAddress("51 E Main St American Fork UT 84003")!;
+    expect(q.streets).toContain("51 E MAIN ST");
+    expect(q.streets[0]).toBe("51 E MAIN ST AMERICAN FORK");
+  });
+
+  it("uses the city when there is no ZIP", () => {
+    expect(parseUtahAddress("51 E Main St, American Fork, UT")).toEqual({ streets: ["51 E MAIN ST"], zip: null, cities: ["AMERICAN FORK"] });
+  });
+
+  it("drops quotes and other symbols, since the parts become a query", () => {
+    expect(parseUtahAddress("51 E Main St'; DROP, American Fork 84003")?.streets).toEqual(["51 E MAIN ST DROP"]);
+  });
+
+  it("gives up without a house number", () => {
+    expect(parseUtahAddress("Main St, American Fork")).toBeNull();
+  });
+});
+
+describe("Utah address points", () => {
+  it("returns the state's point for an exact match", async () => {
+    let asked = "";
+    const client = new UtahAddressPointClient((async (url: URL) => {
+      asked = url.searchParams.get("where") ?? "";
+      return new Response(JSON.stringify(UTAH_POINT), { status: 200 });
+    }) as unknown as typeof fetch);
+    const match = await client.geocode("51 E Main St, American Fork UT 84003");
+    expect(asked).toBe("FullAdd IN ('51 E MAIN ST') AND ZipCode = '84003'");
+    expect(match).toEqual({
+      latitude: 40.37702380730375,
+      longitude: -111.79731814989579,
+      matchedAddress: "51 E MAIN ST, AMERICAN FORK, UT, 84003",
+      zip: "84003",
+      matchQuality: "interpolated",
+    });
+  });
+
+  it("returns null when the state has no such address", async () => {
+    expect(await new UtahAddressPointClient(respondWith({ features: [] })).geocode("1 Nowhere Rd, Lehi 84043")).toBeNull();
+  });
+
+  it("throws on an ArcGIS error, which comes with a 200", async () => {
+    const client = new UtahAddressPointClient(respondWith({ error: { code: 400, message: "bad query" } }));
+    await expect(client.geocode("51 E Main St, American Fork UT 84003")).rejects.toThrow(SourceShapeError);
+  });
+});
+
+describe("FallbackGeocodeClient", () => {
+  const found = { latitude: 40, longitude: -111, matchedAddress: "X", zip: "84003", matchQuality: "interpolated" as const };
+  const none: GeocodeClient = { geocode: async () => null };
+  const hit: GeocodeClient = { geocode: async () => found };
+  const down: GeocodeClient = {
+    geocode: async () => {
+      throw new SourceShapeError("census-geocoder", "HTTP 503");
+    },
+  };
+
+  it("asks the next geocoder when the first finds nothing", async () => {
+    expect(await new FallbackGeocodeClient(none, hit).geocode("a")).toBe(found);
+  });
+
+  it("asks the next geocoder when the first is down", async () => {
+    expect(await new FallbackGeocodeClient(down, hit).geocode("a")).toBe(found);
+  });
+
+  it("returns null when every geocoder answered with no match", async () => {
+    expect(await new FallbackGeocodeClient(none, down).geocode("a")).toBeNull();
+  });
+
+  it("throws when every geocoder failed", async () => {
+    await expect(new FallbackGeocodeClient(down, down).geocode("a")).rejects.toThrow(SourceShapeError);
   });
 });

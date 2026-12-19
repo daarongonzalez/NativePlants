@@ -12,7 +12,7 @@ import {
 } from "@np/db";
 import { checkPlan } from "@np/engine";
 import { MAX_SQUARES, SQUARE_FT, areaKindSchema, ordinalToZone, planLayoutSchema, sunExposureSchema } from "@np/shared";
-import { CensusGeocodeClient, UsgsElevationClient, UtahYardSources } from "@np/sources";
+import { UsgsElevationClient, UtahYardSources, wasatchGeocoder } from "@np/sources";
 import type { Env, Variables } from "./env";
 import { assembleProfile } from "./resolve";
 import { estimateYard } from "./yard";
@@ -39,7 +39,7 @@ publicRoutes.post("/lookup", async (c) => {
   const body = lookupSchema.safeParse(await c.req.json().catch(() => null));
   if (!body.success) return c.json({ error: "Enter a street address, city and state." }, 400);
 
-  const match = await new CensusGeocodeClient().geocode(body.data.address);
+  const match = await wasatchGeocoder().geocode(body.data.address);
   if (!match) {
     return c.json({ error: "We could not find that address. Check the spelling, and include the city and state." }, 422);
   }
