@@ -225,6 +225,9 @@ function outcomeFor(rule: RebateRule, ctx: Context): RuleOutcome {
     case "coverage": {
       const min = num(p, "minPct", ctx.program.minPlantCoveragePct);
       const pct = Math.round(ctx.coveragePct);
+      if (p["parkStripExempt"] === true && ctx.layout.areaKind === "park_strip") {
+        return out("not_applicable", "Park strips are exempt from the plant cover rule here, as long as they meet your city's landscape code.", pct);
+      }
       if (ctx.eligibleSqft === 0) return out("fail", "Nothing is planted yet.", 0);
       if (ctx.incompletePlants > 0) {
         return out(

@@ -1,0 +1,311 @@
+{
+  "code": "ut-jvwcd-lawn-replacement",
+  "name": "Landscape Incentive Program: Lawn Replacement (Jordan Valley)",
+  "utilityName": "Jordan Valley Water Conservancy District",
+  "perSqftAmount": 3.0,
+  "maxAward": null,
+  "amountNote": null,
+  "requiresPreApproval": true,
+  "requiresPlan": true,
+  "minPlantCoveragePct": 50,
+  "minAreaSqft": 200,
+  "completionMonths": 12,
+  "correctionDays": null,
+  "inspectionBlackoutStart": null,
+  "inspectionBlackoutEnd": null,
+  "payee": "Property owner",
+  "plantListUrl": null,
+  "applicationUrl": "https://slowtheflow.org/rebates/jordan-valley/",
+  "status": "active",
+  "rulesVersion": "2026-12",
+  "sourceUrl": "https://slowtheflow.org/rebates/jordan-valley/",
+  "verifiedAt": "2026-12-19",
+  "verifiedBy": "Claude research, 9 and 19 December 2026: rules text copied from the program's own page. Not yet confirmed with the program by the owner.",
+  "areas": [
+    {
+      "communityName": "Bluffdale",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "Draper",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "Herriman",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "Riverton",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "South Jordan",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "West Jordan",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "Midvale",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "Taylorsville",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "West Valley City",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "South Salt Lake",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "Kearns",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "Magna City",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    },
+    {
+      "communityName": "White City",
+      "waterSupplier": null,
+      "hasSecondaryWater": null
+    }
+  ],
+  "rules": [
+    {
+      "code": "E1",
+      "stage": "application",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "Photos, a design and a water bill",
+      "sourceText": "Photos showing the current state of the project area must be uploaded with the application. A landscape design or drawing showing the project area and proposed improvements must be uploaded. A recent water bill must be uploaded to verify active retail water service at the property.",
+      "plainText": "Your application needs photos of the area as it is now, a drawing of the new design, and a recent water bill. Your plan from us covers the drawing.",
+      "parameters": {}
+    },
+    {
+      "code": "E2",
+      "stage": "site_visit",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "Living lawn at the first visit",
+      "sourceText": "The lawn slated for removal must be living, maintained, and verified on site prior to project approval. If lawn has already been removed or is dead, the project will not qualify.",
+      "plainText": "The lawn you are replacing must still be alive and looked after when the program visits. Do not let it die or remove it first.",
+      "parameters": {}
+    },
+    {
+      "code": "E3",
+      "stage": "site_visit",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "Approval before you start",
+      "sourceText": "An initial site visit must be completed and approved before any work begins and before any lawn is removed.",
+      "plainText": "Do not start any work, or remove any lawn, until the site visit is done and approved.",
+      "parameters": {}
+    },
+    {
+      "code": "E4",
+      "stage": "completion",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "Finish within 12 months",
+      "sourceText": "Projects must be completed within 12 months of approval (or by May 1 if the deadline falls between Nov 1 and Apr 30). Irrigation must be operational and accessible for testing during the final visit.",
+      "plainText": "Finish within 12 months of approval. If that deadline falls between 1 November and 30 April, you have until 1 May. The irrigation must run for the final visit.",
+      "parameters": {
+        "completionMonths": 12
+      }
+    },
+    {
+      "code": "E6",
+      "stage": "application",
+      "checkType": "plan_check",
+      "checkKey": "min_area",
+      "title": "At least 200 sq ft",
+      "sourceText": "A minimum project area of 200 sq ft is required. Multiple areas may be combined to meet this requirement.",
+      "plainText": "The converted area must add up to at least 200 sq ft. Several smaller areas can be added together.",
+      "parameters": {
+        "minSqft": 200
+      }
+    },
+    {
+      "code": "E7",
+      "stage": "application",
+      "checkType": "plan_check",
+      "checkKey": "excluded_materials",
+      "title": "Materials that are not paid for",
+      "sourceText": "Incentives will not be provided for water features, artificial turf, or impervious hardscapes such as poured concrete and asphalt.",
+      "plainText": "Water features, artificial turf, poured concrete and asphalt are not paid for. They are allowed, but they count towards the hardscape limit.",
+      "parameters": {
+        "excluded": [
+          "impervious_hardscape",
+          "water_features",
+          "rubber_mulch",
+          "artificial_turf"
+        ]
+      }
+    },
+    {
+      "code": "E9",
+      "stage": "application",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "Lawn and sprinklers removed for good",
+      "sourceText": "Lawn replacement projects require permanent removal or killing of lawn and overhead spray irrigation in the project area.",
+      "plainText": "The lawn and the sprinklers in the project area must be removed or killed for good.",
+      "parameters": {}
+    },
+    {
+      "code": "E10",
+      "stage": "paperwork",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "Agreement and W-9",
+      "sourceText": "The legal agreement and IRS W-9 form must be signed and returned prior to payment. Failure to maintain compliant landscaping after payment may result in repayment of the incentive.",
+      "plainText": "Sign the agreement and an IRS W-9 form before payment. If the landscape later stops meeting the rules, you may have to pay the incentive back.",
+      "parameters": {}
+    },
+    {
+      "code": "C1",
+      "stage": "completion",
+      "checkType": "plan_check",
+      "checkKey": "lawn_width",
+      "title": "No lawn narrower than 8 ft",
+      "sourceText": "Turf replacement projects may not result in the creation of lawn areas that are narrower than 8 feet.",
+      "plainText": "Any lawn you keep must be at least 8 ft wide everywhere. Narrow strips of lawn are not allowed.",
+      "parameters": {
+        "minFt": 8
+      }
+    },
+    {
+      "code": "C2",
+      "stage": "completion",
+      "checkType": "plan_check",
+      "checkKey": "coverage",
+      "title": "Half the area covered by plants",
+      "sourceText": "Lawn areas converted to planting beds will have at least 50% perennial and shrub plant coverage at maturity at the ground level. This does not include tree canopy, bulbs, or annuals.",
+      "plainText": "When the plants are fully grown, perennials must cover at least half the ground. Tree canopy, annuals and bulbs do not count.",
+      "parameters": {
+        "minPct": 50,
+        "excludeForms": [
+          "tree"
+        ],
+        "countLifeCycles": [
+          "perennial"
+        ]
+      }
+    },
+    {
+      "code": "C4",
+      "stage": "completion",
+      "checkType": "inspector_only",
+      "checkKey": null,
+      "title": "At least 3 inches of mulch",
+      "sourceText": "Planting beds must be covered with at least 3 inches of mulch. Groundcover plants, densely planted to cover 100% of the ground at maturity, do not require mulch.",
+      "plainText": "Cover the planting beds with at least 3 inches of mulch. Groundcover planted thickly enough to cover all the ground when grown needs no mulch.",
+      "parameters": {
+        "minInches": 3
+      }
+    },
+    {
+      "code": "C5",
+      "stage": "completion",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "Drip irrigation only",
+      "sourceText": "Planting beds in the converted area must have drip irrigation, on dedicated irrigation zones that are not connected to overhead spray.",
+      "plainText": "Water the new area with drip irrigation only, on zones kept separate from any sprinklers.",
+      "parameters": {}
+    },
+    {
+      "code": "C6",
+      "stage": "completion",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "A filter and pressure regulator",
+      "sourceText": "Drip irrigation must be properly installed and be accompanied by a filter and pressure regulator.",
+      "plainText": "The drip system needs a filter and a pressure regulator.",
+      "parameters": {}
+    },
+    {
+      "code": "C7",
+      "stage": "completion",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "One type of drip per zone",
+      "sourceText": "Only one type of drip irrigation per zone (point source or inline) is permitted.",
+      "plainText": "Use one kind of drip on each zone: either single emitters or in-line drip tubing, not both.",
+      "parameters": {}
+    },
+    {
+      "code": "C8",
+      "stage": "completion",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "Emitters at 5 gallons an hour or less",
+      "sourceText": "Drip emitters must not exceed a flow rate of 5 gallons per hour. Drip emitters for trees may be up to 20 gallons per hour when installed on a dedicated zone.",
+      "plainText": "No drip emitter may put out more than 5 gallons an hour. Emitters for trees may go up to 20 gallons an hour on a zone of their own.",
+      "parameters": {
+        "maxGph": 5
+      }
+    },
+    {
+      "code": "C9",
+      "stage": "completion",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "No sprays, bubblers or soaker hoses",
+      "sourceText": "Micro-sprays, bubblers, and soaker hoses are not permitted as drip irrigation.",
+      "plainText": "Micro-sprays, bubblers and soaker hoses do not count as drip.",
+      "parameters": {}
+    },
+    {
+      "code": "C10",
+      "stage": "completion",
+      "checkType": "owner_confirms",
+      "checkKey": null,
+      "title": "Park strip hardscape",
+      "sourceText": "Park strips must meet planting bed requirements. Qualifying permeable hardscape may not exceed 50% of the park strip area and must not drain to the street.",
+      "plainText": "A park strip follows the planting bed rules. Permeable hardscape can cover at most half of it, and must not drain to the street.",
+      "parameters": {}
+    },
+    {
+      "code": "C11",
+      "stage": "completion",
+      "checkType": "inspector_only",
+      "checkKey": null,
+      "title": "Working, leak-free irrigation at the final visit",
+      "sourceText": "Irrigation must be operational and accessible for testing during the final visit.",
+      "plainText": "At the final visit the irrigation must run with no leaks, and the filters and pressure reducers must be easy to see and reach.",
+      "parameters": {}
+    },
+    {
+      "code": "C12",
+      "stage": "completion",
+      "checkType": "plan_check",
+      "checkKey": "hardscape_share",
+      "title": "Hardscape limits",
+      "sourceText": "Front yards: Hardscape cannot exceed 50% of the total landscaped area. Backyards: Hardscape cannot exceed 75% of the total landscaped area. Hardscape limits are determined based on yard classification at the time of the initial site verification and may not be changed after project approval.",
+      "plainText": "Hardscape can cover no more than half of a front yard, or three quarters of a backyard.",
+      "parameters": {
+        "frontMaxPct": 50,
+        "backMaxPct": 75
+      }
+    }
+  ]
+}

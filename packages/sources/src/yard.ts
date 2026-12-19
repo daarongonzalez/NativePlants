@@ -290,3 +290,57 @@ export function naipImageUrl([x0, y0, x1, y1]: [number, number, number, number],
   url.searchParams.set("f", "image");
   return url;
 }
+
+/* ---- Which city a point is in -------------------------------------------------------------- */
+
+export interface UtahPlace {
+  /** The official city or metro township name, such as "Millcreek" or "Magna City". Null outside any city. */
+  municipality: string | null;
+  /** The county, in title case, such as "Salt Lake". Null outside Utah. */
+  county: string | null;
+}
+
+const titleCase = (s: string) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
+
+/**
+ * The official city and county for a point, from Utah's municipal and county
+ * boundaries (UGRC).
+ *
+ * Postal city names will not do: many homes in Millcreek, Holladay or
+ * Taylorsville have "Salt Lake City" addresses, and the rebate program a home
+ * belongs to follows the city it is actually in.
+ */
+export class UtahPlaceClient {
+  constructor(private readonly fetchImpl: typeof fetch = defaultFetch) {}
+
+  async placeAt(latitude: number, longitude: number): Promise<UtahPlace> {
+    const ask = async (service: string) => {
+      const url = new URL(`${UGRC}/${service}/FeatureServer/0/query`);
+      url.searchParams.set("geometry", `${longitude},${latitude}`);
+      url.searchParams.set("geometryType", "esriGeometryPoint");
+      url.searchParams.set("inSR", "4326");
+      url.searchParams.set("spatialRel", "esriSpatialRelIntersects");
+      url.searchParams.set("outFields", "NAME");
+      url.searchParams.set("returnGeometry", "false");
+      url.searchParams.set("f", "json");
+      const body = await getJson(this.fetchImpl, `ugrc-${service}`, url);
+      const features = body["features"];
+      if (!Array.isArray(features)) throw new SourceShapeError(`ugrc-${service}`, "features is not an array");
+      const first = features[0] as { attributes?: Record<string, unknown> } | undefined;
+      return str(first?.attributes?.["NAME"]);
+    };
+    const [municipality, county] = await Promise.all([ask("UtahMunicipalBoundaries"), ask("UtahCountyBoundaries")]);
+    return { municipality, county: county ? titleCase(county) : null };
+  }
+}
+
+/**
+ * The community names to look a rebate program up by, most specific first:
+ * the city, then "Unincorporated <County> County".
+ */
+export function rebateCommunityNames(place: UtahPlace): string[] {
+  const names: string[] = [];
+  if (place.municipality) names.push(place.municipality);
+  if (place.county) names.push(`Unincorporated ${place.county} County`);
+  return names;
+}

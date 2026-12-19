@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { decodePng } from "./png";
-import { UtahYardSources, addressKey, chooseLot, naipImageUrl, type LotRecord } from "./yard";
+import { UtahPlaceClient, UtahYardSources, addressKey, chooseLot, naipImageUrl, rebateCommunityNames, type LotRecord } from "./yard";
 
 /**
  * Recorded responses from the real services (November 2026) for one Salt
@@ -146,5 +146,29 @@ describe("choosing the lot", () => {
     const lots = [lot("1 A ST", 0), lot("2 B ST", 30)];
     expect(chooseLot(lots, [33, -4], "999 Nowhere Rd")).toMatchObject({ matchedBy: "nearest", lot: { address: "2 B ST" } });
     expect(chooseLot([], [0, 0], null)).toBeNull();
+  });
+});
+
+describe("UtahPlaceClient", () => {
+  it("returns the official city and the county in title case", async () => {
+    const client = new UtahPlaceClient((async (url: URL) => {
+      const name = url.pathname.includes("Municipal") ? "Millcreek" : "SALT LAKE";
+      return new Response(JSON.stringify({ features: [{ attributes: { NAME: name } }] }), { status: 200 });
+    }) as unknown as typeof fetch);
+    expect(await client.placeAt(40.6985, -111.8453)).toEqual({ municipality: "Millcreek", county: "Salt Lake" });
+  });
+
+  it("returns no city for unincorporated land", async () => {
+    const client = new UtahPlaceClient((async (url: URL) => {
+      const features = url.pathname.includes("Municipal") ? [] : [{ attributes: { NAME: "UTAH" } }];
+      return new Response(JSON.stringify({ features }), { status: 200 });
+    }) as unknown as typeof fetch);
+    const place = await client.placeAt(40.1, -111.9);
+    expect(place).toEqual({ municipality: null, county: "Utah" });
+    expect(rebateCommunityNames(place)).toEqual(["Unincorporated Utah County"]);
+  });
+
+  it("looks a city up before its county", () => {
+    expect(rebateCommunityNames({ municipality: "Kearns", county: "Salt Lake" })).toEqual(["Kearns", "Unincorporated Salt Lake County"]);
   });
 });

@@ -111,10 +111,15 @@ export async function upsertRebateProgram(db: Database, file: RebateProgramFile)
   });
 }
 
-/** A program and its current rules, ready for the check. Null if unknown or not active. */
+/**
+ * A program and its current rules, ready for the check. Null if unknown.
+ *
+ * A paused or closed program is still returned, with its status: a gardener
+ * can plan now and apply when it reopens, and the page says so.
+ */
 export async function getRebateProgram(db: Database, code: string): Promise<RebateProgramSummary | null> {
   const [p] = await db.select().from(rebatePrograms).where(eq(rebatePrograms.code, code)).limit(1);
-  if (!p || p.status !== "active") return null;
+  if (!p) return null;
 
   const rules = await db
     .select()
@@ -125,6 +130,7 @@ export async function getRebateProgram(db: Database, code: string): Promise<Reba
   return {
     code: p.code,
     name: p.name,
+    status: p.status === "paused" || p.status === "closed" ? p.status : "active",
     utilityName: p.utilityName,
     perSqftAmount: p.perSqftAmount === null ? null : Number(p.perSqftAmount),
     maxAward: p.maxAward === null ? null : Number(p.maxAward),
@@ -152,6 +158,28 @@ export async function getRebateProgram(db: Database, code: string): Promise<Reba
       }),
     ),
   };
+}
+
+/**
+ * The program serving the first of these community names that any program
+ * lists, such as ["Millcreek", "Unincorporated Salt Lake County"]. Null when
+ * none does. Names are matched without regard to case.
+ */
+export async function findRebateProgramCode(
+  db: Database,
+  communityNames: readonly string[],
+): Promise<{ code: string; communityName: string } | null> {
+  if (communityNames.length === 0) return null;
+  const rows = await db
+    .select({ code: rebatePrograms.code, communityName: rebateProgramAreas.communityName })
+    .from(rebateProgramAreas)
+    .innerJoin(rebatePrograms, eq(rebatePrograms.id, rebateProgramAreas.programId))
+    .where(inArray(sql`lower(${rebateProgramAreas.communityName})`, communityNames.map((n) => n.toLowerCase())));
+  for (const name of communityNames) {
+    const hit = rows.find((r) => r.communityName.toLowerCase() === name.toLowerCase());
+    if (hit) return hit;
+  }
+  return null;
 }
 
 /** Participating communities for a program, by name. Empty when the list is not loaded yet. */
