@@ -84,6 +84,8 @@ export type RebateProgramFile = z.infer<typeof rebateProgramFileSchema>;
 export interface RebateProgramSummary {
   code: string;
   name: string;
+  /** "paused" or "closed" while a program takes no new applications. The check still runs. */
+  status: "active" | "paused" | "closed";
   utilityName: string;
   perSqftAmount: number | null;
   maxAward: number | null;

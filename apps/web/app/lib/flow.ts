@@ -63,6 +63,24 @@ export interface ProgramResponse {
   program: RebateProgramSummary;
   areas: { communityName: string; waterSupplier: string | null; hasSecondaryWater: boolean | null }[];
   plants: PlanPlant[];
+  /**
+   * Present when the program was found from an address: the official city and
+   * county, and whether that community is on a program's list. When `matched`
+   * is false, the program is Utah Water Savers' shared terms, unconfirmed.
+   */
+  place?: { municipality: string | null; county: string | null; community: string | null; matched: boolean };
+}
+
+/** The API path for the rebate program that serves a place, or the shared program when there is no place. */
+export function programPath(place: { latitude: number; longitude: number } | null): string {
+  if (!place) return `/v1/public/rebates/${PROGRAM_CODE}`;
+  const q = new URLSearchParams({ latitude: place.latitude.toFixed(6), longitude: place.longitude.toFixed(6) });
+  return `/v1/public/rebates/for-place?${q.toString()}`;
+}
+
+/** A program code from a request body, or the shared program if it does not look like one. */
+export function programCodeFrom(raw: unknown): string {
+  return typeof raw === "string" && /^[a-z0-9-]{3,64}$/.test(raw) ? raw : PROGRAM_CODE;
 }
 
 /** The place, carried between pages in the query string. No account, nothing stored. */

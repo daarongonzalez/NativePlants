@@ -104,10 +104,6 @@ published.
 
 **To build, next** (the order agreed on 9 December):
 
-0. **Per-program rebates** (before launch): a city-to-program lookup, a record
-   for each of Central Utah (main and rural), Jordan Valley and Weber Basin,
-   with its own rate, cover %, rules and application link. The full list is
-   in the rebate report's "What this means for our product".
 1. **The plan on the real property outline**, from the county parcel and the
    house footprint the yard estimate already fetches, so the drawing shows
    the house, the street and north.
@@ -126,6 +122,16 @@ published.
 
 **Parked by decision:** photo upload, while the address estimate gives the
 square footage ([scope.md](scope.md)).
+
+**Per-program rebates (19 December 2026):** five program files in
+`data/rebates/` (Central Utah main $3 and rural $1.50, Jordan Valley $3,
+Weber Basin $2.50 and $1.25), each with its communities and its own rules in
+the program's words. The site finds the program from the official city
+boundary (UGRC), not the postal city (`GET /v1/public/rebates/for-place`).
+Weber Basin is marked paused (its portal said closed until 3 March 2027).
+Unlisted places (unincorporated Salt Lake and Davis counties) get the shared
+Utah Water Savers terms and a "we could not confirm" note. **After merging,
+run Actions → Run ingestion with `rebates`**, or every address falls back.
 
 **Address lookup (19 December 2026):** the Census geocoder misses some Utah
 streets (a real American Fork grid address had no match in any spelling).
