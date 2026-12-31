@@ -9,7 +9,7 @@ import { api } from "../lib/api.server";
 import { enforceLimit } from "../lib/limits.server";
 import {
   DRAINAGE_LABELS,
-  PROGRAM_CODE,
+  programPath,
   TEXTURE_LABELS,
   formatDate,
   formatDollars,
@@ -25,6 +25,7 @@ import { planFromParams, encodePlan } from "../lib/plan-link";
 import { plantColor } from "../lib/planner";
 import { RESULT_LABELS } from "../components/flow/Planner";
 import { Nav } from "../components/landing/Nav";
+import { ProgramNote } from "../components/flow/ProgramNote";
 import { tokenColor } from "../components/landing/primitives";
 
 /**
@@ -52,7 +53,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
 
   const { plan, place } = link;
   const [programRes, profileRes] = await Promise.all([
-    api<ProgramResponse>(context, `/v1/public/rebates/${PROGRAM_CODE}`),
+    api<ProgramResponse>(context, programPath(place)),
     place
       ? api<ProfileResponse>(context, "/v1/public/profile", {
           method: "POST",
@@ -62,6 +63,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   ]);
   if (!programRes.ok) throw data(null, { status: 503 });
   const { program, plants } = programRes.data;
+  const programPlace = programRes.data.place ?? null;
 
   const ids = [...new Set(plan.cells.flatMap((c) => (c.kind === "plant" ? [c.plantId] : [])))];
   const used = ids.map((id) => plants.find((p) => p.id === id)).filter((p): p is PlanPlant => Boolean(p));
@@ -77,6 +79,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     used,
     missing,
     check,
+    programPlace,
     description,
     emitters: emitterCount(check),
     profile: profileRes && profileRes.ok ? profileRes.data : null,
@@ -174,7 +177,9 @@ function CopyButton({ text }: { text: string }) {
 }
 
 export default function PlanDocument({ loaderData }: Route.ComponentProps) {
-  const { plan, place, program, used, missing, check, description, emitters, profile, createdOn, planCode } = loaderData;
+  const { plan, place, program, programPlace, used, missing, check, description, emitters, profile, createdOn, planCode } = loaderData;
+  const applyRule = program.rules.find((r) => r.code === "E1");
+  const forHomeownerOnly = program.status !== "active" || (programPlace !== null && !programPlace.matched);
   const sent = useActionData<typeof action>();
   const sending = useNavigation().state === "submitting";
 
@@ -234,6 +239,9 @@ export default function PlanDocument({ loaderData }: Route.ComponentProps) {
               <dd className="np-value">{formatDollars(check.estimatedAmount)}</dd>
             </div>
           </dl>
+          <div className={forHomeownerOnly ? "no-print" : undefined}>
+            <ProgramNote program={program} place={programPlace} />
+          </div>
           {(drafts || missing > 0) && (
             <p className="pd-warn">
               {drafts ? "Some plant details are drafts awaiting expert review. " : ""}
@@ -247,8 +255,9 @@ export default function PlanDocument({ loaderData }: Route.ComponentProps) {
             How to apply with this plan
           </h2>
           <p className="lp-body-sm">
-            The {program.name} asks for three things: photos of your yard as it is now, a landscape plan, and a short
-            description of what replaces the lawn.
+            {applyRule
+              ? applyRule.plainText
+              : `The ${program.name} asks for photos of your yard as it is now, a landscape plan, and a short description of what replaces the lawn.`}
           </p>
           <ul className="pd-checklist">
             <li>

@@ -176,3 +176,30 @@ describe("plantsForSquares", () => {
     expect(plantsForSquares(0, 90)).toBe(0);
   });
 });
+
+describe("Weber Basin's rules", () => {
+  const wb = rebateProgramFileSchema.parse(
+    JSON.parse(readFileSync(fileURLToPath(new URL("../../../data/rebates/ut-wbwcd-lawn-exchange.json", import.meta.url)), "utf8")),
+  );
+  const coverCode = wb.rules.find((r) => r.checkKey === "coverage")!.code;
+  // 5 ft wide plants on 5 ft squares cover about 79% of each square, so 2 planted squares of 4 is about 39%.
+  const P = (id: string): Cell => ({ kind: "plant", plantId: id });
+  const M: Cell = { kind: "mulch" };
+  const wide = plant("wide", { matureWidthCm: 152 });
+
+  it("passes at 35% plant cover, where the 50% programs would fail", () => {
+    const layout: PlanLayout = { areaKind: "front", widthFt: 20, depthFt: 5, cells: [P("wide"), P("wide"), M, M] };
+    expect(checkPlan(wb, layout, [wide]).outcomes.find((o) => o.code === coverCode)?.result).toBe("pass");
+    const fifty = program.rules.find((r) => r.checkKey === "coverage")!.code;
+    expect(checkPlan(program, layout, [wide]).outcomes.find((o) => o.code === fifty)?.result).toBe("fail");
+  });
+
+  it("exempts park strips from the plant cover rule", () => {
+    const strip: PlanLayout = { areaKind: "park_strip", widthFt: 20, depthFt: 5, cells: [M, M, M, M] };
+    expect(checkPlan(wb, strip, [wide]).outcomes.find((o) => o.code === coverCode)?.result).toBe("not_applicable");
+  });
+
+  it("has no hardscape percentage limit", () => {
+    expect(wb.rules.some((r) => r.checkKey === "hardscape_share")).toBe(false);
+  });
+});

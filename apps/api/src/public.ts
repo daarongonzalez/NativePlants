@@ -3,6 +3,7 @@ import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 import {
   createDatabase,
+  findRebateProgramCode,
   getPlannerPlants,
   listCatalogue,
   getRebateProgram,
@@ -12,7 +13,7 @@ import {
 } from "@np/db";
 import { checkPlan } from "@np/engine";
 import { MAX_SQUARES, SQUARE_FT, areaKindSchema, ordinalToZone, planLayoutSchema, sunExposureSchema } from "@np/shared";
-import { UsgsElevationClient, UtahYardSources, wasatchGeocoder } from "@np/sources";
+import { UsgsElevationClient, UtahPlaceClient, UtahYardSources, rebateCommunityNames, wasatchGeocoder } from "@np/sources";
 import type { Env, Variables } from "./env";
 import { assembleProfile } from "./resolve";
 import { estimateYard } from "./yard";
@@ -87,6 +88,51 @@ publicRoutes.post("/profile", async (c) => {
  * through the sheet (PLANNER_PLANTS = "drafts"); the planner labels them.
  */
 const includeDrafts = (env: Env) => env.PLANNER_PLANTS === "drafts";
+
+/**
+ * The program used when an address's community is not on any program's list.
+ * Its rules are Utah Water Savers' shared terms; the page says the match is
+ * unconfirmed.
+ */
+export const FALLBACK_PROGRAM_CODE = "ut-landscape-incentive";
+
+const placeQuerySchema = z.object({
+  latitude: z.coerce.number().min(-90).max(90),
+  longitude: z.coerce.number().min(-180).max(180),
+});
+
+/**
+ * The program that serves a point, with its rules, communities and the
+ * planner's plants. The city comes from Utah's official boundaries, not the
+ * postal city. Registered before "/rebates/:code" so "for-place" is not read
+ * as a code.
+ */
+publicRoutes.get("/rebates/for-place", async (c) => {
+  const query = placeQuerySchema.safeParse({ latitude: c.req.query("latitude"), longitude: c.req.query("longitude") });
+  if (!query.success) return c.json({ error: "We need a location to find your rebate program." }, 400);
+
+  const db = createDatabase(c.env.HYPERDRIVE.connectionString);
+  // If the boundary service is down, fall back rather than fail: the page still works and says the match is unconfirmed.
+  const place = await new UtahPlaceClient().placeAt(query.data.latitude, query.data.longitude).catch((error: unknown) => {
+    console.error("place lookup failed", error);
+    return { municipality: null, county: null };
+  });
+  const match = await findRebateProgramCode(db, rebateCommunityNames(place));
+  const code = match?.code ?? FALLBACK_PROGRAM_CODE;
+
+  const program = await getRebateProgram(db, code);
+  if (!program) return c.json({ error: "We do not have that rebate program." }, 404);
+  const [areas, plants] = await Promise.all([
+    listRebateAreas(db, code),
+    listPlannerPlants(db, c.env.MARKET, { includeDrafts: includeDrafts(c.env) }),
+  ]);
+  return c.json({
+    program,
+    areas,
+    plants,
+    place: { municipality: place.municipality, county: place.county, community: match?.communityName ?? null, matched: match !== null },
+  });
+});
 
 /** A program, its current rules, its communities and the planner's plants. */
 publicRoutes.get("/rebates/:code", async (c) => {

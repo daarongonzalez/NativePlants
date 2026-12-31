@@ -7,7 +7,8 @@ import { api } from "../lib/api.server";
 import { enforceLimit } from "../lib/limits.server";
 import { shareImageMeta } from "../lib/meta";
 import {
-  PROGRAM_CODE,
+  programCodeFrom,
+  programPath,
   formatDate,
   formatDollars,
   formatNumber,
@@ -43,7 +44,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   const yard = choiceFromParams(params);
   // "Edit in the planner" from a plan document: start from that plan.
   const linked = planFromParams(params)?.plan ?? null;
-  const result = await api<ProgramResponse>(context, `/v1/public/rebates/${PROGRAM_CODE}`);
+  const result = await api<ProgramResponse>(context, programPath(place));
   return {
     place,
     yard,
@@ -82,13 +83,14 @@ interface ProposalResponse {
  */
 export async function action({ request, context }: Route.ActionArgs) {
   const body = (await request.json().catch(() => null)) as
-    | { intent?: string; projectId?: string | null; zip?: string | null; layout?: unknown; place?: unknown; area?: unknown }
+    | { intent?: string; programCode?: unknown; projectId?: string | null; zip?: string | null; layout?: unknown; place?: unknown; area?: unknown }
     | null;
+  const code = programCodeFrom(body?.programCode);
   if (body?.intent === "propose") {
     await enforceLimit(context, request, "estimate");
     const place = body.place as { latitude?: number; longitude?: number; zip?: string; matchQuality?: string } | null;
     if (!place?.latitude || !place.zip) return { ok: false as const, intent: "propose" as const, error: "Start with your address, so we can pick plants for your ground." };
-    const result = await api<ProposalResponse>(context, `/v1/public/rebates/${PROGRAM_CODE}/proposals`, {
+    const result = await api<ProposalResponse>(context, `/v1/public/rebates/${code}/proposals`, {
       method: "POST",
       body: { latitude: place.latitude, longitude: place.longitude, zip: place.zip, matchQuality: place.matchQuality, area: body.area },
     });
@@ -98,7 +100,7 @@ export async function action({ request, context }: Route.ActionArgs) {
   }
   await enforceLimit(context, request, "check");
   if (!body?.layout) return { ok: false as const, error: "That plan could not be read." };
-  const result = await api<CheckResponse>(context, `/v1/public/rebates/${PROGRAM_CODE}/checks`, {
+  const result = await api<CheckResponse>(context, `/v1/public/rebates/${code}/checks`, {
     method: "POST",
     body: { projectId: body.projectId ?? null, zip: body.zip ?? null, layout: body.layout },
   });
@@ -235,13 +237,13 @@ export default function PlanPage({ loaderData }: Route.ComponentProps) {
 
   const { program, plants } = data;
   const onPropose = (area: { areaKind: string; widthFt: number; depthFt: number }) => {
-    proposer.submit({ intent: "propose", place, area } as never, { method: "post", encType: "application/json" });
+    proposer.submit({ intent: "propose", programCode: program.code, place, area } as never, { method: "post", encType: "application/json" });
   };
 
   const onCheck = (plan: Plan, _check: RebateCheck) => {
     setCheckedPlan(plan);
     fetcher.submit(
-      { projectId: readProject(), zip: place?.zip ?? null, layout: plan } as never,
+      { programCode: program.code, projectId: readProject(), zip: place?.zip ?? null, layout: plan } as never,
       { method: "post", encType: "application/json" },
     );
   };

@@ -4,7 +4,7 @@ import { PlantImportJob } from "./plants";
 import { RebateImportJob } from "./rebates";
 import { SoilJob } from "./soil";
 import plantsCsv from "../../../data/plants/wasatch-plants.csv";
-import utahRebate from "../../../data/rebates/ut-landscape-incentive.json";
+import { REBATE_FILES } from "./rebate-files";
 import imageCandidates from "../../../data/plants/image-candidates.json";
 import type { ImageCandidate } from "@np/db";
 import type { IngestEnv, IngestJob, IngestResult } from "./types";
@@ -60,7 +60,7 @@ export default {
       job === "plants"
         ? await runJobs(env, [new PlantImportJob(plantsCsv, photoCandidates())])
         : job === "rebates"
-          ? await runJobs(env, [new RebateImportJob([utahRebate])])
+          ? await runJobs(env, [new RebateImportJob(REBATE_FILES)])
           : await runAll(env);
     return Response.json({ results });
   },

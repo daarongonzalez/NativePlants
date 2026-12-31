@@ -1233,3 +1233,25 @@ summary.fl-rule__title {
 .lp-window--green .fl-list li::marker {
   color: var(--on-dark);
 }
+
+/* Which rebate program serves the address. Flat, not tilted: people read it closely. */
+.fl-program-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+  background: var(--paper);
+  border: var(--border-2) solid var(--line);
+  border-radius: var(--radius-note);
+  font-size: var(--type-body-sm);
+  line-height: 1.5;
+}
+.fl-program-note p {
+  margin: 0;
+}
+.fl-program-note--alert {
+  background: var(--gold-light);
+}
+.fl-program-note a {
+  color: inherit;
+}

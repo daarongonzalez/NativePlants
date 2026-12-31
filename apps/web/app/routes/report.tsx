@@ -9,7 +9,7 @@ import { enforceLimit } from "../lib/limits.server";
 import { shareImageMeta } from "../lib/meta";
 import {
   DRAINAGE_LABELS,
-  PROGRAM_CODE,
+  programPath,
   TEXTURE_LABELS,
   formatDate,
   formatDollars,
@@ -19,6 +19,7 @@ import {
   type ProfileResponse,
   type ProgramResponse,
 } from "../lib/flow";
+import { ProgramNote } from "../components/flow/ProgramNote";
 import { FlowShell } from "../components/flow/Shell";
 import { AttributedValue } from "../components/flow/Attributed";
 import { FrostBand, SoilColumn, SunQuestion } from "../components/flow/ReportParts";
@@ -62,7 +63,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
         ...(sun ? { sunExposure: sun } : {}),
       },
     }),
-    api<ProgramResponse>(context, `/v1/public/rebates/${PROGRAM_CODE}`),
+    api<ProgramResponse>(context, programPath(place)),
     // The yard estimate: from county records and an aerial photo. Optional: the report works without it.
     api<{ estimate: YardEstimate }>(context, "/v1/public/yard", {
       method: "POST",
@@ -76,13 +77,14 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     profile: profile.ok ? profile.data : null,
     error: profile.ok ? null : profile.error,
     program: program.ok ? program.data.program : null,
+    programPlace: program.ok ? (program.data.place ?? null) : null,
     yard: yard.ok ? yard.data.estimate : null,
     yardError: yard.ok ? null : yard.error,
   };
 }
 
 export default function Report({ loaderData }: Route.ComponentProps) {
-  const { place, sun, profile, error, program, yard, yardError } = loaderData;
+  const { place, sun, profile, error, program, programPlace, yard, yardError } = loaderData;
   const placeParams = Object.fromEntries(new URLSearchParams(placeToParams(place)));
   const suggested = yard ? suggestedZone(yard) : null;
   const [choice, setChoice] = useState<YardChoice | null>(() => {
@@ -251,11 +253,12 @@ export default function Report({ loaderData }: Route.ComponentProps) {
           {program && program.perSqftAmount !== null && (
             <div className="fl-cta__stat">
               <Stat
-                label="Utah pays up to"
+                label={programPlace?.matched ? "Your program pays up to" : "Utah pays up to"}
                 value={`${formatDollars(program.perSqftAmount)} a sq ft`}
                 source={`${program.name} · checked ${formatDate(program.verifiedAt)}`}
                 tone="gold"
               />
+              <ProgramNote program={program} place={programPlace} />
             </div>
           )}
         </section>
